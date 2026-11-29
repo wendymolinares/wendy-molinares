@@ -453,13 +453,15 @@
 <section class="sec prose" aria-labelledby="textos">
   <h2 id="textos">Textos para copiar</h2>
   <p>Úsalos tal cual o adáptalos a tu negocio.</p>
-  <div class="copy"><small>Mensaje de bienvenida</small><p>¡Hola! Soy el asistente virtual de [tu negocio], un agente de inteligencia artificial. Te ayudo con [horarios, pedidos y citas]. Si prefieres hablar con una persona, escribe «asesor».</p><button type="button">Copiar texto</button></div>
-  <div class="copy"><small>Si te preguntan «¿eres humano?»</small><p>No, soy un asistente de inteligencia artificial de [tu negocio]. Puedo ayudarte con [lo que resuelve el bot], y si lo prefieres te comunico con alguien del equipo.</p><button type="button">Copiar texto</button></div>
-  <div class="copy"><small>Cuando la persona regresa al chat</small><p>¡Qué gusto verte de nuevo! Te recuerdo que soy el asistente virtual de [tu negocio]. ¿En qué te ayudo hoy?</p><button type="button">Copiar texto</button></div>
-  <div class="copy"><small>Llamada con voz de IA</small><p>Hola, te llama el asistente virtual de [tu negocio]. Soy una inteligencia artificial y te llamo por [motivo]. Si prefieres hablar con una persona, dímelo y te comunico.</p><button type="button">Copiar texto</button></div>
-  <!-- bloque:transparencia -->
+  <div class="copies">
+<div class="copy"><div class="copy-h"><small>Mensaje de bienvenida</small></div><p class="bubble">¡Hola! Soy el asistente virtual de [tu negocio], un agente de inteligencia artificial. Te ayudo con [horarios, pedidos y citas]. Si prefieres hablar con una persona, escribe «asesor».</p><div class="copy-act"><button type="button" aria-label="Copiar: Mensaje de bienvenida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button></div></div>
+<div class="copy"><div class="copy-h"><small>Si te preguntan «¿eres humano?»</small></div><p class="bubble">No, soy un asistente de inteligencia artificial de [tu negocio]. Puedo ayudarte con [lo que resuelve el bot], y si lo prefieres te comunico con alguien del equipo.</p><div class="copy-act"><button type="button" aria-label="Copiar: Si te preguntan «¿eres humano?»"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button></div></div>
+<div class="copy"><div class="copy-h"><small>Cuando la persona regresa al chat</small></div><p class="bubble">¡Qué gusto verte de nuevo! Te recuerdo que soy el asistente virtual de [tu negocio]. ¿En qué te ayudo hoy?</p><div class="copy-act"><button type="button" aria-label="Copiar: Cuando la persona regresa al chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button></div></div>
+<div class="copy"><div class="copy-h"><small>Llamada con voz de IA</small></div><p class="bubble">Hola, te llama el asistente virtual de [tu negocio]. Soy una inteligencia artificial y te llamo por [motivo]. Si prefieres hablar con una persona, dímelo y te comunico.</p><div class="copy-act"><button type="button" aria-label="Copiar: Llamada con voz de IA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button></div></div>
+</div>
+<!-- bloque:transparencia -->
 <aside class="soon" aria-label="Nota de transparencia">
-  <p><b>Nota de transparencia.</b> Soy cofundadora y vicepresidenta de <a href="https://superstackos.com/" target="_blank" rel="noopener">SuperStack OS (SSOS)</a>, y es la plataforma que recomiendo. La conozco desde adentro: sus precios son justos y trae lo que necesitas para operar dentro de la ley y de las reglas de cada plataforma. Aun así, lo que explico en este artículo aplica uses la plataforma que uses.</p>
+  <p><b>Nota de transparencia.</b> Soy cofundadora de <a href="https://superstackos.com/" target="_blank" rel="noopener">SuperStack OS (SSOS)</a> y sí, te lo recomiendo. Lo conozco por dentro: precios justos y todo lo que necesitas para cumplir.</p>
   <a class="soon-link" href="https://superstackos.com/" target="_blank" rel="noopener">Conoce SuperStack OS <span aria-hidden="true">→</span></a>
 </aside>
 <!-- /bloque:transparencia -->
@@ -571,7 +573,7 @@
 <script>
 document.querySelectorAll('.copy button').forEach(function(btn){
   btn.addEventListener('click',function(){
-    var p=btn.parentNode.querySelector('p'),t=p.innerText,done=function(){var o=btn.innerHTML;btn.innerHTML='Copiado';setTimeout(function(){btn.innerHTML=o;},1600);};
+    var p=btn.closest('.copy').querySelector('.bubble'),t=p.innerText,done=function(){var o=btn.innerHTML;btn.innerHTML='Copiado';setTimeout(function(){btn.innerHTML=o;},1600);};
     var sel=function(){var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);};
     try{navigator.clipboard.writeText(t).then(done,sel);}catch(e){sel();}
   });

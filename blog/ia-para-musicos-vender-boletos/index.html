@@ -151,7 +151,7 @@
   function run(){
     if(contactId){
       var xhr=new XMLHttpRequest();
-      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=9703');
+      xhr.open('GET','https://superstackos.com//api/landing/context/'+encodeURIComponent(contactId)+'?page_id=9703');
       xhr.onload=function(){
         if(xhr.status===200){
           try{
@@ -179,7 +179,7 @@
 <script data-payment>
 (function(){
   var slug='XrkxkLJQm';
-  var apiBase='https://paymegpt.com';
+  var apiBase='https://superstackos.com/';
   var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
   function findEmail(){
     var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
@@ -243,7 +243,7 @@
 <script data-cart>
 (function(){
   var slug='XrkxkLJQm';
-  var apiBase='https://paymegpt.com';
+  var apiBase='https://superstackos.com/';
   var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
   function findCartEmail(){
     var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
@@ -405,13 +405,10 @@
   <h3><span class="num">1</span>Contestar «¿cuándo y dónde?»</h3>
   <p>Un agente de IA en tu Instagram, WhatsApp o página puede leer tus fechas y contestar al momento: ciudad, lugar, hora y link de boletos. Tú actualizas tus fechas en un solo lugar y el agente las usa en todos tus canales.</p>
   <p>Un consejo de mi investigación: un chatbot lleno de frases como «entiendo cómo te sientes» tendía a dejar a la gente más molesta que uno que iba directo a resolver. Con tus fans pasa igual. Amable y directo funciona mejor.</p>
-  <div class="copy">
-    <small>Así podría sonar tu agente</small>
-    <p>¡Hola! Soy el asistente virtual de [tu nombre o banda] 🎸. Nuestra próxima fecha es el [día] en [lugar], [ciudad], a las [hora]. Aquí compras tu boleto: [link]. ¿Quieres que te avise cuando anunciemos fechas en tu ciudad?</p>
-    <button type="button">Copiar</button>
-  </div>
-
-  <h3><span class="num">2</span>Vender tu merch</h3>
+  <div class="copies">
+<div class="copy"><div class="copy-h"><small>Así podría sonar tu agente</small></div><p class="bubble">¡Hola! Soy el asistente virtual de [tu nombre o banda] 🎸. Nuestra próxima fecha es el [día] en [lugar], [ciudad], a las [hora]. Aquí compras tu boleto: [link]. ¿Quieres que te avise cuando anunciemos fechas en tu ciudad?</p><div class="copy-act"><button type="button" aria-label="Copiar: Así podría sonar tu agente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button></div></div>
+</div>
+<h3><span class="num">2</span>Vender tu merch</h3>
   <p>Playeras, vinilos, gorras. El agente enseña lo que tienes, pregunta la talla, manda el link de pago y confirma el pedido. Tú te enteras cuando ya está pagado.</p>
 
   <h3><span class="num">3</span>Organizar a tus fans por ciudad</h3>
@@ -449,10 +446,10 @@
     <li><b>Rifas con reglas claras y publicadas.</b> En México, los sorteos pueden requerir permiso de la Secretaría de Gobernación, sobre todo si piden una compra para participar. Consulta antes de lanzar uno.</li>
     <li><b>Pide solo los datos que vas a usar.</b> Ciudad y correo suelen bastar. Y ten un aviso de privacidad.</li>
   </ul>
-  <p>Todo lo de este post lo puedes armar en PayMeGPT: el agente para Instagram, WhatsApp y tu página, las etiquetas por ciudad, la tienda de merch, los pases de Wallet, los formularios para rifas y las respuestas automáticas a comentarios. Al estar en una sola cuenta, el fan que participó en tu rifa y compró una playera es la misma persona en todos lados.</p>
+  <p>Todo lo de este post lo puedes armar en SuperStack OS: el agente para Instagram, WhatsApp y tu página, las etiquetas por ciudad, la tienda de merch, los pases de Wallet, los formularios para rifas y las respuestas automáticas a comentarios. Al estar en una sola cuenta, el fan que participó en tu rifa y compró una playera es la misma persona en todos lados.</p>
   <!-- bloque:transparencia -->
 <aside class="soon" aria-label="Nota de transparencia">
-  <p><b>Nota de transparencia.</b> Soy cofundadora y vicepresidenta de <a href="https://superstackos.com/" target="_blank" rel="noopener">SuperStack OS (SSOS)</a>, y es la plataforma que recomiendo. La conozco desde adentro: sus precios son justos y trae lo que necesitas para operar dentro de la ley y de las reglas de cada plataforma. Aun así, lo que explico en este artículo aplica uses la plataforma que uses.</p>
+  <p><b>Nota de transparencia.</b> Soy cofundadora de <a href="https://superstackos.com/" target="_blank" rel="noopener">SuperStack OS (SSOS)</a> y sí, te lo recomiendo. Lo conozco por dentro: precios justos y todo lo que necesitas para cumplir.</p>
   <a class="soon-link" href="https://superstackos.com/" target="_blank" rel="noopener">Conoce SuperStack OS <span aria-hidden="true">→</span></a>
 </aside>
 <!-- /bloque:transparencia -->
@@ -548,7 +545,7 @@
 <script>
 document.querySelectorAll('.copy button').forEach(function(btn){
   btn.addEventListener('click',function(){
-    var p=btn.parentNode.querySelector('p'),t=p.innerText,done=function(){var o=btn.innerHTML;btn.innerHTML='Copiado';setTimeout(function(){btn.innerHTML=o;},1600);};
+    var p=btn.closest('.copy').querySelector('.bubble'),t=p.innerText,done=function(){var o=btn.innerHTML;btn.innerHTML='Copiado';setTimeout(function(){btn.innerHTML=o;},1600);};
     var sel=function(){var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);};
     try{navigator.clipboard.writeText(t).then(done,sel);}catch(e){sel();}
   });

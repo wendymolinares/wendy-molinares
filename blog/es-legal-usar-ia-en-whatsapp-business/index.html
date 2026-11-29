@@ -428,12 +428,14 @@
 <section class="sec prose" aria-labelledby="textos">
   <h2 id="textos">Textos para copiar</h2>
   <p>Úsalos tal cual o adáptalos a tu negocio.</p>
-  <div class="copy"><small>Mensaje de bienvenida</small><p>¡Hola! Soy el asistente virtual de [tu negocio]. Te ayudo con [horarios, pedidos y citas]. Si prefieres hablar con una persona, escribe «asesor».</p><button type="button">Copiar texto</button></div>
-  <div class="copy"><small>Pedir permiso para promociones</small><p>¿Te gustaría recibir promociones de [tu negocio] por WhatsApp? Responde «SÍ» para aceptar. Puedes cancelar cuando quieras escribiendo «BAJA».</p><button type="button">Copiar texto</button></div>
-  <div class="copy"><small>Pasar a una persona</small><p>Claro, te comunico con alguien de nuestro equipo. Te responde en [tiempo estimado]. Si es urgente, también puedes llamar al [teléfono].</p><button type="button">Copiar texto</button></div>
-  <!-- bloque:transparencia -->
+  <div class="copies">
+<div class="copy"><div class="copy-h"><small>Mensaje de bienvenida</small></div><p class="bubble">¡Hola! Soy el asistente virtual de [tu negocio]. Te ayudo con [horarios, pedidos y citas]. Si prefieres hablar con una persona, escribe «asesor».</p><div class="copy-act"><button type="button" aria-label="Copiar: Mensaje de bienvenida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button></div></div>
+<div class="copy"><div class="copy-h"><small>Pedir permiso para promociones</small></div><p class="bubble">¿Te gustaría recibir promociones de [tu negocio] por WhatsApp? Responde «SÍ» para aceptar. Puedes cancelar cuando quieras escribiendo «BAJA».</p><div class="copy-act"><button type="button" aria-label="Copiar: Pedir permiso para promociones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button></div></div>
+<div class="copy"><div class="copy-h"><small>Pasar a una persona</small></div><p class="bubble">Claro, te comunico con alguien de nuestro equipo. Te responde en [tiempo estimado]. Si es urgente, también puedes llamar al [teléfono].</p><div class="copy-act"><button type="button" aria-label="Copiar: Pasar a una persona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button></div></div>
+</div>
+<!-- bloque:transparencia -->
 <aside class="soon" aria-label="Nota de transparencia">
-  <p><b>Nota de transparencia.</b> Soy cofundadora y vicepresidenta de <a href="https://superstackos.com/" target="_blank" rel="noopener">SuperStack OS (SSOS)</a>, y es la plataforma que recomiendo. La conozco desde adentro: sus precios son justos y trae lo que necesitas para operar dentro de la ley y de las reglas de cada plataforma. Aun así, lo que explico en este artículo aplica uses la plataforma que uses.</p>
+  <p><b>Nota de transparencia.</b> Soy cofundadora de <a href="https://superstackos.com/" target="_blank" rel="noopener">SuperStack OS (SSOS)</a> y sí, te lo recomiendo. Lo conozco por dentro: precios justos y todo lo que necesitas para cumplir.</p>
   <a class="soon-link" href="https://superstackos.com/" target="_blank" rel="noopener">Conoce SuperStack OS <span aria-hidden="true">→</span></a>
 </aside>
 <!-- /bloque:transparencia -->
@@ -540,7 +542,7 @@
 <script>
 document.querySelectorAll('.copy button').forEach(function(btn){
   btn.addEventListener('click',function(){
-    var p=btn.parentNode.querySelector('p'),t=p.innerText,done=function(){var o=btn.innerHTML;btn.innerHTML='Copiado';setTimeout(function(){btn.innerHTML=o;},1600);};
+    var p=btn.closest('.copy').querySelector('.bubble'),t=p.innerText,done=function(){var o=btn.innerHTML;btn.innerHTML='Copiado';setTimeout(function(){btn.innerHTML=o;},1600);};
     var sel=function(){var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);};
     try{navigator.clipboard.writeText(t).then(done,sel);}catch(e){sel();}
   });
