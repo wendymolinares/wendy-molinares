@@ -46,6 +46,14 @@ jobs:
               | grep -E '(\.html|llms\.txt)$' | grep -vE '^(404|bloques)/' \
               | sed -E 's#(^|/)index\.html$#\1#; s#^#https://'"$HOST"'/#' > urls.txt || true
           fi
+          # Nunca avisar de páginas ocultas (demos): se descartan las que tengan noindex
+          : > publicas.txt
+          while read -r u; do
+            f="${u#https://$HOST/}"; [ -z "$f" ] || [ "${f%/}" != "$f" ] && f="${f}index.html"
+            [ -f "$f" ] && grep -qiE 'name="robots" content="[^"]*noindex' "$f" && { echo "Oculta, se omite: $u"; continue; }
+            echo "$u" >> publicas.txt
+          done < urls.txt
+          mv publicas.txt urls.txt
           cat urls.txt
 
       - name: Esperar a que GitHub Pages publique

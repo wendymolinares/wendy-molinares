@@ -16,33 +16,13 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://wendymolinares.com/checklist-ia-agencias/</loc>
-    <lastmod>2026-11-25T18:57:43.437Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://wendymolinares.com/</loc>
     <lastmod>2026-11-25T17:34:05.498Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://wendymolinares.com/demo-ucan/</loc>
-    <lastmod>2026-11-25T10:24:13.609Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://wendymolinares.com/blog/es-legal-que-tu-chatbot-no-diga-que-es-ia/</loc>
     <lastmod>2026-11-25T10:16:26.323Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://wendymolinares.com/agenda/</loc>
-    <lastmod>2026-11-25T09:56:58.717Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://wendymolinares.com/checklist-ia-agencias/gracias/</loc>
-    <lastmod>2026-11-25T09:54:30.154Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -56,11 +36,6 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://wendymolinares.com/motor-de-citas/</loc>
-    <lastmod>2026-11-20T02:59:51.388Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://wendymolinares.com/ia-etica-en-negocios/</loc>
     <lastmod>2026-11-20T02:38:16.124Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -69,5 +44,17 @@
     <loc>https://wendymolinares.com/blog/es-legal-usar-ia-en-whatsapp-business/</loc>
     <lastmod>2026-11-20T02:36:48.943Z</lastmod>
     <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wendymolinares.com/legal/privacidad/</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://wendymolinares.com/legal/cookies/</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://wendymolinares.com/legal/terminos/</loc>
+    <changefreq>yearly</changefreq>
   </url>
 </urlset>
