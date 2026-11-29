@@ -1,0 +1,74 @@
+# 1) Copia los bloques compartidos (/bloques/) a todas las páginas.
+# 2) Avisa a Bing (IndexNow) de las páginas nuevas o cambiadas.
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+    paths: ["**/*.html", "bloques/**", "css/**", "llms.txt", "sitemap.xml"]
+  workflow_dispatch:
+    inputs:
+      todo:
+        description: "Avisar a Bing de TODAS las URLs del sitemap"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      HOST: wendymolinares.com
+      KEY: a2b385e9f1bdc6769fcae402ee864c47
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Aplicar bloques compartidos
+        run: |
+          python3 scripts/bloques.py
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "bloques-bot"
+            git config user.email "bloques-bot@users.noreply.github.com"
+            git commit -am "Aplicar bloques compartidos"
+            git push
+          fi
+
+      - name: Armar lista de URLs
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.todo }}" = "true" ]; then
+            grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' > urls.txt
+          else
+            git diff --name-only --diff-filter=AM "${{ github.event.before || 'HEAD~1' }}" HEAD \
+              | grep -E '(\.html|llms\.txt)$' | grep -vE '^(404|bloques)/' \
+              | sed -E 's#(^|/)index\.html$#\1#; s#^#https://'"$HOST"'/#' > urls.txt || true
+          fi
+          # Nunca avisar de páginas ocultas (demos): se descartan las que tengan noindex
+          : > publicas.txt
+          while read -r u; do
+            f="${u#https://$HOST/}"; [ -z "$f" ] || [ "${f%/}" != "$f" ] && f="${f}index.html"
+            [ -f "$f" ] && grep -qiE 'name="robots" content="[^"]*noindex' "$f" && { echo "Oculta, se omite: $u"; continue; }
+            echo "$u" >> publicas.txt
+          done < urls.txt
+          mv publicas.txt urls.txt
+          cat urls.txt
+
+      - name: Esperar a que GitHub Pages publique
+        run: sleep 120
+
+      - name: Enviar a IndexNow
+        run: |
+          [ -s urls.txt ] || { echo "Sin URLs nuevas"; exit 0; }
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          urls = [u.strip() for u in open("urls.txt") if u.strip()]
+          body = json.dumps({"host": os.environ["HOST"], "key": os.environ["KEY"],
+                             "keyLocation": f"https://{os.environ['HOST']}/{os.environ['KEY']}.txt",
+                             "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", body,
+                                       {"Content-Type": "application/json; charset=utf-8"})
+          print(urllib.request.urlopen(req).status, len(urls), "URLs enviadas")
+          EOF
