@@ -33,7 +33,7 @@ def main(path, en=None):
     if '#lista' not in toc and 'id="lista"' in body:
         toc = toc.replace('<li><a href="#preguntas">', '<li><a href="#lista">Lista rápida</a></li>\n  <li><a href="#preguntas">')
     body = re.sub(r'(</ol>)(\s*<p>Para el panorama completo)', r'\1\n  <p class="check-out" data-tpl="{n} de {t} revisadas" aria-live="polite"></p>\2', body, count=1)
-    close = part(r'<section class="close".*?</section>').replace('class="btn primary"', 'class="btn"')
+    close = '<!-- bloque:cta-articulo -->\n<!-- /bloque:cta-articulo -->'  # cierre compartido: bloques/cta-articulo.html
     title, desc = find(r'<title>.*?</title>'), find(r'<meta name="description"[^>]*>')
     ogt = re.search(r'<meta property="og:title" content="([^"]*)"', s)
     ogd = re.search(r'<meta property="og:description" content="([^"]*)"', s)
@@ -70,7 +70,7 @@ def main(path, en=None):
 <meta name="theme-color" content="#1B171A">
 <link rel="stylesheet" href="https://wendymolinares.com/fonts/fonts.css">
 <link rel="stylesheet" href="/css/wm-base.css?v=2">
-<link rel="stylesheet" href="/css/lectura.css?v=4">
+<link rel="stylesheet" href="/css/lectura.css?v=5">
 <script>(()=>{{const r=document.documentElement;r.classList.replace('no-js','js');try{{for(const k of['dys','calm']){{const v=localStorage.getItem('wm-'+k);if(v==='1'||(v===null&&k==='calm'&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add(k)}}}}catch(e){{}}}})()</script>
 <script src="https://wendymolinares.com/wm-consent.js" defer></script>
 <script src="/js/wm-base.js?v=1" defer></script>

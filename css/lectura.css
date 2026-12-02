@@ -122,11 +122,13 @@
 
 /* cierre */
 .close{padding:88px 0;text-align:center}
-.close h2{font-weight:300;font-size:clamp(32px,4.4vw,60px);line-height:1.05;margin:0 auto;max-width:18ch}
+.close{border-top:1px solid var(--hair);background:radial-gradient(60% 80% at 50% 120%,rgba(130,82,122,.45),transparent 70%),var(--ink)}
+.close .eyebrow{margin-bottom:16px}
+.close h2{font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.08;letter-spacing:-.035em;margin:0 auto;max-width:20ch}
+.close h2 b{font-weight:800}
 .close p{color:var(--dim);max-width:60ch;margin:20px auto 0}
 .ways{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 28px;align-items:center;margin-top:32px}
 .btn.ghost{background:transparent;color:var(--lila);padding-inline:6px}
-.close .mail{font-size:14px}
 
 /* dislexia: OpenDyslexic ya llega por wm-base; aquí solo se ajustan tamaños */
 :root.dys .art .body{font-size:17px;line-height:1.85}

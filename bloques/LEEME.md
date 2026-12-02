@@ -11,6 +11,7 @@ todas las páginas que tengan la marca correspondiente y avisa a Bing (IndexNow)
 | `pie.html` | `<!-- bloque:pie -->` … `<!-- /bloque:pie -->` |
 | `pie-v2.html` / `pie-v2-en.html` | Pie del diseño nuevo (artículos migrados a `css/lectura.css`), en español e inglés |
 | `transparencia-en.html` | Nota de transparencia en inglés |
+| `cta-articulo.html` / `cta-articulo-en.html` | Cierre (llamada a la acción) de los artículos con diseño nuevo |
 | `quien-escribe-en.html` | Autora en inglés |
 
 Artículos en inglés: `/en/blog/<slug-en>/`, con hreflang recíproco hacia su versión en `/blog/<slug>/`.
