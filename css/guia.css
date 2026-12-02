@@ -1,0 +1,108 @@
+/* =====================================================================
+   guia.css · Guías y artículos largos (requiere wm-base.css y wm-editorial.css)
+   Migas, datos del artículo, resumen de reglas, índice, prosa a dos columnas,
+   frase destacada, textos para copiar, tabla Sí/No, cifras, pasos y lista de
+   verificación. Pensado para reutilizarse en el blog.
+   ===================================================================== */
+
+.crumbs ol{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;font-size:14px;color:var(--dim)}
+.crumbs li+li::before{content:"/";margin-right:10px;opacity:.6}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--lila)}
+.hero .meta{margin-top:28px;font-size:14px;color:var(--dim)}
+.hero.guide h1{font-size:clamp(38px,6.2vw,96px);max-width:16ch}
+
+/* resumen: las tres reglas */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.tri li{padding:36px 32px 36px 0}.tri li+li{padding-left:32px;border-left:1px solid var(--hair)}
+.tri b{display:block;font:800 clamp(30px,3.4vw,48px)/1 var(--display);letter-spacing:-.035em;margin-bottom:12px}
+.tri span{color:var(--dim)}
+.sum .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sum h2{font-size:clamp(34px,4.4vw,60px)}
+
+/* índice */
+.toc{margin-top:64px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;align-items:baseline}
+.toc h2{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-right:8px}
+.toc ul{display:contents;list-style:none}.toc a{color:var(--ivory);text-underline-offset:5px;text-decoration-color:var(--hair);padding:10px 0;display:inline-block}.toc a:hover{color:var(--lila)}
+
+/* prosa a dos columnas */
+.prose .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.prose .wrap>header{grid-column:1/span 5}
+.prose .wrap>.body{grid-column:7/span 6}
+.prose h2{font-size:clamp(34px,4.4vw,60px);position:sticky;top:110px}
+.prose h3{font:600 22px/1.3 var(--display);letter-spacing:-.015em;margin:40px 0 10px}
+.prose .body>p,.prose .body>h3+p{color:var(--dim)}
+.prose .body>p+p{margin-top:16px}
+.prose .body>:first-child{margin-top:0}
+.prose a{color:var(--lila);text-underline-offset:4px}
+.pull{font:300 clamp(34px,5vw,76px)/1.04 var(--display);letter-spacing:-.04em;text-align:center;max-width:18ch;margin:0 auto}
+.pull b{font-weight:800}
+
+/* reglas explicadas con texto para copiar */
+.rule{padding:40px 0;border-top:1px solid var(--hair)}
+.rule:first-child{border-top:0;padding-top:0}
+.rule h3{margin-top:0;display:flex;gap:16px;align-items:baseline}
+.rule h3 span{font:200 40px/1 var(--display);color:var(--dim)}
+.msg{margin-top:24px;border:1px solid var(--hair);border-radius:16px;background:var(--ink-2);padding:20px 22px}
+.msg figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--dim);margin-bottom:12px}
+.msg blockquote{margin:0;font-size:17px;line-height:1.6;color:var(--ivory)}
+.copy{font:600 13px/1 var(--body);color:var(--ink);background:var(--lila);border:0;border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
+
+/* ¿Se vale o no? */
+.yn{width:100%;border-collapse:collapse;font-size:16px}
+.yn caption{text-align:left;color:var(--dim);margin-bottom:24px}
+.yn th{white-space:nowrap;font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 16px 16px 0;border-bottom:1px solid var(--hair)}
+.yn td{padding:22px 16px 22px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.yn td:first-child{font:500 18px/1.4 var(--display);width:46%}
+.yn td:last-child{color:var(--dim)}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:32px;padding:0 12px;border-radius:999px;font:700 14px/1 var(--display)}
+.badge.si{background:var(--lila);color:var(--ink)}
+.badge.no{border:1.5px solid var(--ivory);color:var(--ivory)}
+
+/* cifras */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--hair)}
+.stat{padding:40px 32px 0 0}.stat+.stat{padding-left:32px;border-left:1px solid var(--hair)}
+.stat .count{display:block;font:200 clamp(64px,8vw,128px)/.9 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stat p{margin-top:18px;color:var(--dim);max-width:30ch}
+
+/* pasos */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 20px;padding:32px 0;border-top:1px solid var(--hair)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:200 40px/1 var(--display);color:var(--dim);grid-row:span 2}
+.steps b{font:600 21px/1.3 var(--display)}
+.steps p{color:var(--dim)}
+.golden{margin:20px 0 4px;font:italic 300 clamp(24px,2.6vw,34px)/1.3 var(--serif);color:var(--ivory)}
+.note{margin-top:40px;padding:24px 26px;border-radius:16px;background:var(--ink-2);border:1px solid var(--hair);color:var(--dim)}
+.note b{color:var(--ivory)}.note p+p{margin-top:12px}
+
+/* lista de verificación */
+.checklist{list-style:none;margin:32px 0 0;padding:0}
+.checklist li{border-top:1px solid var(--hair)}
+.checklist label{display:flex;gap:16px;align-items:center;padding:18px 0;min-height:44px;cursor:pointer;font-size:18px}
+.checklist input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border:1.5px solid var(--ivory);border-radius:8px;display:grid;place-items:center;margin:0;cursor:pointer}
+.checklist input::after{content:"";width:12px;height:7px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.checklist input:checked{background:var(--lila);border-color:var(--lila)}.checklist input:checked::after{opacity:1}
+.checklist input:checked+span{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--gold)}
+.check-out{margin-top:20px;font:300 22px/1.3 var(--display);color:var(--dim)}
+.checklist.all~.check-out{color:var(--ivory)}
+
+/* autora: enlaces */
+.links{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px}
+
+:root.dys .tri b{font-size:clamp(24px,2.6vw,36px)}
+:root.dys .stat .count{font-size:clamp(48px,6vw,88px)}
+
+@media (max-width:960px){
+  .prose .wrap{grid-template-columns:minmax(0,1fr)}
+  .prose .wrap>header,.prose .wrap>.body{grid-column:1/-1}
+  .prose h2{position:static}
+  .tri,.stats{grid-template-columns:minmax(0,1fr)}
+  .tri li,.tri li+li,.stat,.stat+.stat{padding:28px 0;border-left:0}
+  .tri li+li,.stat+.stat{border-top:1px solid var(--hair)}
+}
+@media (max-width:640px){
+  .yn thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .yn tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;padding:20px 0;border-bottom:1px solid var(--hair)}
+  .yn td{border:0;padding:0;width:auto!important}
+  .yn td:first-child{grid-column:1/-1}
+  .steps li{grid-template-columns:52px minmax(0,1fr)}.steps li::before{font-size:30px}
+}

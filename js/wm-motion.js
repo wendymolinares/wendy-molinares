@@ -1,4 +1,4 @@
-/* producto.js · Efectos de la plantilla de producto (requiere wm-base.js)
+/* wm-motion.js · Efectos compartidos (requiere wm-base.js): páginas de producto y guías
    Aura WebGL del hero, manifiesto cinético, partículas "Tu marca.", contador
    de capacidades y movimiento del retrato. Todo es decorativo: el texto ya está
    en el HTML. Con modo calma, movimiento reducido o sin WebGL se muestra el
@@ -118,4 +118,39 @@ c+=(h(gl_FragCoord.xy+fract(t))-.5)*.035;gl_FragColor=vec4(c,1.);}`;
   addEventListener('resize', mode);
   document.addEventListener('wm:prefs', mode);
   mode();
+})();
+
+/* Guías: cifras que cuentan al aparecer, botones para copiar textos y lista de verificación.
+   El valor final, el texto a copiar y las casillas existen en el HTML; esto solo los mejora. */
+(() => {
+  const root = document.documentElement;
+  const io = new IntersectionObserver(es => {
+    for (const e of es) {
+      if (!e.isIntersecting) continue; io.unobserve(e.target);
+      const el = e.target, to = parseFloat(el.dataset.to), pre = el.dataset.pre || '', suf = el.dataset.suf || '', fin = el.textContent;
+      if (root.classList.contains('calm') || !to) continue;
+      const t0 = performance.now(), dur = 1400;
+      const step = now => { const k = Math.min(1, (now - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+        el.textContent = k < 1 ? pre + v.toLocaleString('en-US') + suf : fin; if (k < 1) requestAnimationFrame(step) };
+      requestAnimationFrame(step);
+    }
+  }, { threshold: .6 });
+  document.querySelectorAll('.count[data-to]').forEach(el => io.observe(el));
+
+  document.querySelectorAll('button.copy[data-target]').forEach(b => {
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      const t = document.getElementById(b.dataset.target), label = b.textContent;
+      try { await navigator.clipboard.writeText(t.innerText.trim()); b.textContent = b.dataset.done || '✓'; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(t); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      setTimeout(() => { b.textContent = label }, 1800);
+    });
+  });
+
+  const list = document.querySelector('.checklist');
+  if (list) {
+    const boxes = [...list.querySelectorAll('input[type=checkbox]')], out = document.getElementById('check-out');
+    const upd = () => { const n = boxes.filter(b => b.checked).length; if (out) out.textContent = out.dataset.tpl.replace('{n}', n).replace('{t}', boxes.length); list.classList.toggle('all', n === boxes.length) };
+    boxes.forEach(b => b.addEventListener('change', upd)); upd();
+  }
 })();
