@@ -33,19 +33,23 @@ c+=(h(gl_FragCoord.xy+fract(t))-.5)*.035;gl_FragColor=vec4(c,1.);}`;
     gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     const U = k => gl.getUniformLocation(pr, k), ur = U('r'), ut = U('t'), us = U('s'), um = U('m');
-    let vis = true, raf = 0, mx = .5, my = .5, tx = .5, ty = .5; const t0 = performance.now();
-    const size = () => { c.width = Math.max(1, c.clientWidth * .5 | 0); c.height = Math.max(1, c.clientHeight * .5 | 0); gl.viewport(0, 0, c.width, c.height) };
+    let vis = true, raf = 0, last = 0, started = false, mx = .5, my = .5, tx = .5, ty = .5; const t0 = performance.now();
+    const size = () => { const q = innerWidth < 700 ? .35 : .5; c.width = Math.max(1, c.clientWidth * q | 0); c.height = Math.max(1, c.clientHeight * q | 0); gl.viewport(0, 0, c.width, c.height) };
     addEventListener('pointermove', e => { tx = e.clientX / innerWidth; ty = 1 - e.clientY / innerHeight }, { passive: true });
     function draw(now) {
-      mx += (tx - mx) * .04; my += (ty - my) * .04;
+      if (!calm() && now - last < 32) { raf = vis ? requestAnimationFrame(draw) : 0; return }
+      last = now; mx += (tx - mx) * .08; my += (ty - my) * .08;
       gl.uniform2f(ur, c.width, c.height); gl.uniform1f(ut, calm() ? 12 : (now - t0) / 1000);
       gl.uniform1f(us, clamp(scrollY / innerHeight) * .85); gl.uniform2f(um, mx, my);
       gl.drawArrays(gl.TRIANGLES, 0, 3); c.classList.add('on');
       raf = (!calm() && vis) ? requestAnimationFrame(draw) : 0;
     }
-    function kick() { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw) }
+    function kick() { if (!started) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(draw) }
     new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && !raf) kick() }).observe(c);
     addEventListener('resize', () => { size(); if (!raf) kick() }); size();
+    /* arranca cuando la página ya cargó y el hilo está libre, para no competir con el contenido */
+    const start = () => { started = true; kick() };
+    addEventListener('load', () => ('requestIdleCallback' in window) ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300), { once: true });
     return { kick };
   })();
 
@@ -53,7 +57,7 @@ c+=(h(gl_FragCoord.xy+fract(t))-.5)*.035;gl_FragColor=vec4(c,1.);}`;
   const dust = (() => {
     const sec = $('#sistema'), c = $('#dust'); if (!sec || !c) return { kick() {}, set() {} };
     const x = c.getContext('2d'), word = c.dataset.word || 'Tu marca.';
-    let P = [], W = 0, H = 0, dpr = 1, p = 1, raf = 0, vis = false;
+    let P = [], W = 0, H = 0, dpr = 1, p = 1, raf = 0, vis = false, built = false;
     function build() {
       dpr = Math.min(devicePixelRatio || 1, 2); W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr;
       const o = document.createElement('canvas'), ox = o.getContext('2d'); o.width = W; o.height = H;
@@ -74,12 +78,13 @@ c+=(h(gl_FragCoord.xy+fract(t))-.5)*.035;gl_FragColor=vec4(c,1.);}`;
       }
       raf = (!calm() && vis) ? requestAnimationFrame(draw) : 0;
     }
-    function kick() { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw) }
-    new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) kick() }).observe(c);
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); kick() }, 200) });
+    function kick() { if (!built) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(draw) }
+    /* se prepara solo cuando la sección se acerca a la pantalla */
     const ready = document.fonts ? document.fonts.ready : Promise.resolve();
-    ready.then(() => { build(); kick() });
-    document.addEventListener('wm:prefs', () => { build(); kick() });
+    new IntersectionObserver(e => { if (e[0].isIntersecting && !built) ready.then(() => { build(); built = true; kick() }) }, { rootMargin: '100% 0px' }).observe(c);
+    new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) kick() }).observe(c);
+    let rt; addEventListener('resize', () => { if (!built) return; clearTimeout(rt); rt = setTimeout(() => { build(); kick() }, 200) });
+    document.addEventListener('wm:prefs', () => { if (built) { build(); kick() } });
     return { kick, set(v) { p = v; sec.classList.toggle('done', v > .75) } };
   })();
 
