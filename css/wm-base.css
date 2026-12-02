@@ -73,8 +73,8 @@ h1 b,h2 b{font-weight:800}
 .fcol ul{list-style:none;margin:0;padding:0}
 .fcol a{display:inline-block;padding:8px 0;color:var(--dim);text-decoration:none;font-size:15px}
 .fcol a:hover{color:var(--lila)}
-.fbot{margin-top:56px;padding-top:24px;border-top:1px solid var(--hair);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px 48px;font-size:14px;color:var(--dim)}
-.fbot p:last-child{text-align:right}.fbot a{color:var(--lila)}
+.fbot{margin-top:56px;padding-top:24px;border-top:1px solid var(--hair);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;font-size:14px;color:var(--dim)}
+.fbot p:last-child{text-align:right;white-space:nowrap}.nw{white-space:nowrap}.fbot a{color:var(--lila)}
 
 /* aparición (solo con JS y sin modo calma; el contenido existe siempre en el HTML) */
 .js:not(.calm) .reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
@@ -94,7 +94,7 @@ h1 b,h2 b{font-weight:800}
 :root.dys :is(h3,summary,b,strong,.btn){font-weight:700}
 :root.dys h1,:root.dys h2{font-weight:400}
 
-@media (max-width:960px){.fgrid{grid-template-columns:1fr 1fr}.fbot{grid-template-columns:1fr}.fbot p:last-child{text-align:left}}
+@media (max-width:960px){.fgrid{grid-template-columns:1fr 1fr}.fbot{grid-template-columns:1fr}.fbot p:last-child{text-align:left;white-space:normal}}
 @media (max-width:640px){
   body{font-size:16px}.fgrid{grid-template-columns:minmax(0,1fr)}
   .top .btn,.nav-r>a.ct{display:none}.a11y-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
