@@ -1,0 +1,59 @@
+/* =====================================================================
+   catalogo.css · Índices y catálogos (requiere wm-base.css y wm-editorial.css)
+   Billboard del contenido más reciente, tarjetas con miniatura 1200x630 y
+   portadas tipográficas de respaldo con los fondos del Brand Kit.
+   El contenido lo genera scripts/indice_blog.py como HTML estático.
+   ===================================================================== */
+
+.cat-head{padding:150px 0 56px;text-align:center}
+.cat-head h1{font-weight:300;font-size:clamp(44px,7.4vw,112px);line-height:.96;letter-spacing:-.05em;max-width:14ch;margin:18px auto 0}
+.cat-head .lead{margin:28px auto 0}
+
+/* portada (imagen real o respaldo tipográfico) */
+.bb-media,.thumb{position:relative;display:block;aspect-ratio:1200/630;border-radius:18px;overflow:hidden;background:var(--ink-2)}
+.bb-media img,.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ph{position:absolute;inset:0;display:grid;place-items:center;padding:8%;text-align:center;transition:transform .8s var(--ease)}
+.ph-s{font:800 clamp(26px,3.2vw,52px)/1 var(--display);letter-spacing:-.04em;color:var(--ivory)}
+.ph0{background:var(--ink)}
+.ph1{background:radial-gradient(70% 60% at 82% 10%,rgba(201,153,46,.28),transparent 70%),var(--ink)}
+.ph2{background:var(--ivory)}.ph2 .ph-s,.ph3 .ph-s{color:var(--ink)}
+.ph3{background:radial-gradient(80% 60% at 12% 94%,rgba(201,153,46,.2),transparent 70%),var(--ivory)}
+.ph4{background:radial-gradient(55% 45% at 78% 16%,rgba(201,153,46,.24),transparent 70%),linear-gradient(168deg,var(--uva) -15%,var(--ink) 62%)}
+.ph5{background:linear-gradient(to top,rgba(27,23,26,.9) 5%,transparent 70%),linear-gradient(168deg,#a06a96 -10%,var(--uva) 35%,#3a2638 100%)}
+.ph::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E")}
+
+/* billboard: lo más reciente */
+.billboard{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 48px;align-items:center;padding-bottom:80px;border-bottom:1px solid var(--hair)}
+.bb-media{grid-column:1/span 7;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.bb-media .ph-s{font-size:clamp(40px,5.4vw,88px)}
+.bb-txt{grid-column:8/span 5}
+.billboard h2{font-weight:600;font-size:clamp(30px,3.2vw,46px);line-height:1.08;letter-spacing:-.03em;margin:16px 0 18px}
+.billboard h2 a{text-decoration:none}.billboard h2 a:hover{color:var(--lila)}
+.billboard .lead{font-size:17px}
+.pmeta{display:block;margin-top:18px;font-size:14px;color:var(--dim)}
+.billboard .btn{margin-top:28px}
+.billboard:hover .bb-media img,.billboard:hover .ph{transform:scale(1.03)}
+
+/* tarjetas */
+.cards-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:80px 0 32px}
+.cards-head h2{font-size:clamp(30px,3.4vw,48px)}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
+.card a{display:block;text-decoration:none;height:100%}
+.card .thumb{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.card a:hover .thumb,.card a:focus-visible .thumb{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(195,162,188,.5)}
+.card a:hover img,.card a:hover .ph{transform:scale(1.05)}
+.cbody{display:block;padding-top:20px}
+.card h3{font:600 21px/1.25 var(--display);letter-spacing:-.015em;margin:10px 0 8px}
+.card a:hover h3{color:var(--lila)}
+.cdesc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--dim);font-size:15px;line-height:1.55}
+.empty{font-size:clamp(18px,1.8vw,22px);color:var(--dim);max-width:56ch;margin:0 auto;text-align:center;padding:40px 0}
+.nextread{margin-top:96px;padding-top:40px;border-top:1px solid var(--hair);text-align:center;color:var(--dim)}
+
+:root.dys .cdesc{-webkit-line-clamp:unset;display:block}
+
+@media (max-width:960px){
+  .billboard{grid-template-columns:minmax(0,1fr)}
+  .bb-media,.bb-txt{grid-column:1/-1}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.cat-head{padding-top:120px}}

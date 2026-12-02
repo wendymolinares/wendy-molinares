@@ -30,10 +30,12 @@ jobs:
       - name: Aplicar bloques compartidos
         run: |
           python3 scripts/bloques.py
+          python3 scripts/indice_blog.py
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "bloques-bot"
             git config user.email "bloques-bot@users.noreply.github.com"
-            git commit -am "Aplicar bloques compartidos"
+            git add -A blog en/blog
+            git commit -am "Aplicar bloques compartidos e índice del blog"
             git push
           fi
 
