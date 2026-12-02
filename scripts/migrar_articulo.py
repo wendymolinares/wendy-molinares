@@ -68,7 +68,7 @@ def main(path, en=None):
 <meta name="theme-color" content="#1B171A">
 <link rel="stylesheet" href="https://wendymolinares.com/fonts/fonts.css">
 <link rel="stylesheet" href="/css/wm-base.css?v=2">
-<link rel="stylesheet" href="/css/lectura.css?v=2">
+<link rel="stylesheet" href="/css/lectura.css?v=3">
 <script>(()=>{{const r=document.documentElement;r.classList.replace('no-js','js');try{{for(const k of['dys','calm']){{const v=localStorage.getItem('wm-'+k);if(v==='1'||(v===null&&k==='calm'&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add(k)}}}}catch(e){{}}}})()</script>
 <script src="https://wendymolinares.com/wm-consent.js" defer></script>
 <script src="/js/wm-base.js?v=1" defer></script>

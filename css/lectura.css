@@ -105,6 +105,7 @@
 
 /* autora (bloque) y fuentes */
 .author{display:grid;gap:20px;padding:28px 30px;border-radius:18px;background:#fff9ef;border:1px solid var(--line)}
+.author-photo{float:left;width:88px;height:88px;border-radius:50%;margin:0 20px 10px 0;box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--uva)}
 .micro{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:10px!important}
 .author h2{margin-bottom:10px}
 .bio{color:var(--soft)}
@@ -138,6 +139,7 @@
 }
 @media (max-width:700px){
   .rules,.author .creds{grid-template-columns:minmax(0,1fr)}
+  .author-photo{float:none;display:block;width:72px;height:72px;margin:0 0 14px}
   .art .body{font-size:17px}
   .tbl table{min-width:560px}
 }

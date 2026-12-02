@@ -2,3 +2,6 @@
 /* Componentes de artículos anteriores */
 .paper{margin:18px 0 22px;padding:18px 20px;border-left:3px solid var(--uva);background:var(--ivory-2);border-radius:0 16px 16px 0;display:flex;flex-direction:column;gap:6px}.paper .t{font-family:var(--quote);font-style:italic;font-size:17px;line-height:1.4}.paper .m{font-size:14px;color:var(--ink-faint)}.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--uva);color:var(--ivory);font-family:var(--display);font-weight:700;font-size:16px;margin-right:10px;vertical-align:middle}
 .copies:has(> .copy:only-child){grid-template-columns:minmax(0,1fr)}
+
+/* foto de la autora en el bloque quien-escribe */
+.author-photo{float:left;width:80px;height:80px;border-radius:50%;margin:0 18px 8px 0;box-shadow:0 0 0 3px var(--ink),0 0 0 4.5px var(--lila)}
