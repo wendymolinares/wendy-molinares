@@ -108,6 +108,9 @@ def main(path, en=None):
 </body>
 </html>
 '''
+    t = re.sub(r'<[^>]+>', '', title)
+    if len(t) > 70:
+        print(f'AVISO: el <title> mide {len(t)} caracteres; Bing pide 70 o menos: {t}')
     open(path, 'w', encoding='utf-8').write(out)
     print('Migrado:', path)
 
