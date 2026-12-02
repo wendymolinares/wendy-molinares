@@ -20,7 +20,8 @@
 .art-head h1 b{font-weight:800}
 .answer{margin-top:28px;font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:var(--dim);max-width:62ch}
 .answer b{color:var(--ivory)}
-.byline{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:28px;font-size:14px;color:var(--dim)}
+.byline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin-top:28px;font-size:14px;color:var(--dim)}
+.by-photo{width:40px;height:40px;border-radius:50%;margin-right:12px;box-shadow:0 0 0 2px var(--ink),0 0 0 3.5px var(--lila)}
 .byline span+span::before{content:"";display:inline-block;width:1px;height:.9em;background:var(--gold);margin-inline:.7em;vertical-align:-.1em}
 .byline b{color:var(--ivory)}
 .art-cover{margin:40px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:1200/630}
@@ -140,6 +141,7 @@
 @media (max-width:700px){
   .rules,.author .creds{grid-template-columns:minmax(0,1fr)}
   .author-photo{float:none;display:block;width:72px;height:72px;margin:0 0 14px}
+  .byline{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 0}.by-photo{grid-row:span 3}.byline span+span::before{display:none}
   .art .body{font-size:17px}
   .tbl table{min-width:560px}
 }
