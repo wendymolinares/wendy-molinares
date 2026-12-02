@@ -1,0 +1,143 @@
+/* =====================================================================
+   lectura.css · Artículos del blog (requiere wm-base.css)
+   Plantilla ligera: encabezado oscuro compacto y lectura sobre Marfil Sol,
+   índice fijo en escritorio, tablas, citas, textos para copiar, lista de
+   verificación, preguntas frecuentes, autora y fuentes.
+   Las clases coinciden con los bloques compartidos de /bloques/.
+   ===================================================================== */
+
+.lectura{--paper:#F6EFE3;--txt:#1B171A;--soft:rgba(27,23,26,.76);--line:rgba(27,23,26,.14)}
+.progress{position:fixed;inset:0 0 auto;height:3px;z-index:70;background:var(--uva);transform-origin:left;transform:scaleX(var(--read,0))}
+
+/* encabezado */
+.art-head{padding:128px 0 64px;border-bottom:1px solid var(--hair)}
+.art-head .wrap{max-width:900px}
+.crumbs ol{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--dim)}
+.crumbs li+li::before{content:"/";margin-right:10px;opacity:.6}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--lila)}
+.eyebrow{font:500 13px/1.4 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0}
+.art-head h1{font-weight:300;font-size:clamp(36px,5.4vw,72px);line-height:1.02;letter-spacing:-.04em;margin:16px 0 0}
+.art-head h1 b{font-weight:800}
+.answer{margin-top:28px;font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:var(--dim);max-width:62ch}
+.answer b{color:var(--ivory)}
+.byline{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:28px;font-size:14px;color:var(--dim)}
+.byline span+span::before{content:"";display:inline-block;width:1px;height:.9em;background:var(--gold);margin-inline:.7em;vertical-align:-.1em}
+.byline b{color:var(--ivory)}
+.art-cover{margin:40px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:1200/630}
+.art-cover img{width:100%;height:100%;object-fit:cover}
+
+/* cuerpo sobre Marfil */
+.art{background:var(--paper);color:var(--txt);padding:72px 0 96px}
+.art .grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;max-width:1120px}
+.art .body{width:100%;max-width:720px;font-size:18px;line-height:1.75}
+.art a{color:var(--uva);text-underline-offset:3px}
+.art :focus-visible{outline-color:var(--uva)}
+.art h2{font:600 clamp(28px,3vw,38px)/1.15 var(--display);letter-spacing:-.025em;margin:0 0 18px}
+.art h3{font:600 22px/1.3 var(--display);letter-spacing:-.015em;margin:32px 0 10px}
+.art p,.art ul,.art ol{margin:0 0 18px}
+.art li+li{margin-top:8px}
+.sec{padding-top:56px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:96px}
+.sec:first-of-type{border-top:0;margin-top:0;padding-top:0}
+
+/* índice fijo */
+.toc{position:sticky;top:104px;align-self:start;font-size:15px}
+.toc h2{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc li{margin:0}
+.toc a{display:block;padding:8px 0 8px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--soft);text-decoration:none;line-height:1.35}
+.toc a:hover{color:var(--txt)}
+.toc a[aria-current=true]{color:var(--txt);border-left-color:var(--uva);font-weight:600}
+
+/* resumen */
+.tldr{background:#fff9ef;border:1px solid var(--line);border-radius:18px;padding:28px 30px;margin-bottom:56px}
+.tldr>p:first-child{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:16px}
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rules li{margin:0}.rules b{display:block;font:700 19px/1.25 var(--display);margin-bottom:6px}
+.rules span{font-size:15px;line-height:1.55;color:var(--soft)}
+
+/* tablas */
+.tbl{overflow-x:auto;margin:24px 0}
+.tbl table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.tbl th{font:600 12px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-align:left;padding:0 14px 12px 0;border-bottom:1.5px solid var(--txt);white-space:nowrap}
+.tbl td{padding:16px 14px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:600}
+.ok,.no,.mid{display:inline-block;padding:4px 12px;border-radius:999px;font:700 13px/1.3 var(--display);white-space:nowrap}
+.ok{background:var(--uva);color:var(--ivory)}
+.no{border:1.5px solid var(--txt)}
+.mid{background:rgba(201,153,46,.28);color:var(--txt)}
+
+/* cita académica y frase de cierre */
+.paper{display:block;border-left:3px solid var(--gold);padding:6px 0 6px 20px;margin:24px 0}
+.paper .t{display:block;font:italic 300 20px/1.4 var(--serif)}
+.paper .m{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
+.closing-line{font:600 clamp(22px,2.2vw,28px)/1.3 var(--display);letter-spacing:-.02em;margin-top:28px}
+
+/* textos para copiar */
+.copies{display:grid;gap:16px;margin:24px 0}
+.copy{border:1px solid var(--line);border-radius:16px;background:#fff9ef;padding:18px 20px}
+.copy-h small{font-size:13px;color:var(--soft)}
+.bubble{margin:10px 0 12px!important;font-size:17px;line-height:1.6}
+.copy-act button svg{width:16px;height:16px;flex:none}
+.copy-act button,.copy-btn{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--body);color:var(--ivory);background:var(--uva);border:0;border-radius:999px;min-height:36px;padding:0 16px;cursor:pointer}
+
+/* nota de transparencia (bloque) */
+.soon{margin:32px 0 0;padding:22px 24px;border-radius:16px;background:var(--txt);color:var(--ivory);font-size:16px}
+.soon p{margin:0 0 10px}.soon a{color:var(--lila)}.soon-link{font-weight:600;text-decoration:none}
+
+/* lista de verificación */
+.checks{list-style:none;padding:0}
+.checks li{margin:0;border-top:1px solid var(--line)}
+.checks label{display:flex;gap:14px;align-items:center;padding:14px 0;min-height:44px;cursor:pointer}
+.checks input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:1.5px solid var(--txt);border-radius:7px;display:grid;place-items:center;margin:0;cursor:pointer}
+.checks input::after{content:"";width:11px;height:6px;border-left:2.5px solid var(--ivory);border-bottom:2.5px solid var(--ivory);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.checks input:checked{background:var(--uva);border-color:var(--uva)}.checks input:checked::after{opacity:1}
+.checks input:checked+span{color:var(--soft)}
+.check-out{font:600 16px/1.3 var(--display);color:var(--soft)}
+
+/* preguntas frecuentes */
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;min-height:44px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary h3{margin:0;font-size:19px}
+.qa .arr{flex:none;color:var(--uva);font-size:20px;transition:transform .3s var(--ease)}
+.qa details[open] .arr{transform:rotate(90deg)}
+.qa .a{color:var(--soft);padding-bottom:8px}
+
+/* autora (bloque) y fuentes */
+.author{display:grid;gap:20px;padding:28px 30px;border-radius:18px;background:#fff9ef;border:1px solid var(--line)}
+.micro{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:10px!important}
+.author h2{margin-bottom:10px}
+.bio{color:var(--soft)}
+.author .creds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.author .creds li{margin:0;padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.author .creds b{display:block;color:var(--txt);font:600 16px/1.3 var(--display)}
+.author .links{display:grid;gap:4px}
+.author .links a{font-weight:600;text-decoration:none;padding:6px 0}
+.sources{margin-top:40px;font-size:15px}
+.sources h3{margin-top:0}
+.sources ol{padding-left:1.2em;color:var(--soft)}
+.legal{font-size:14px;color:var(--soft)}
+
+/* cierre */
+.close{padding:88px 0;text-align:center}
+.close h2{font-weight:300;font-size:clamp(32px,4.4vw,60px);line-height:1.05;margin:0 auto;max-width:18ch}
+.close p{color:var(--dim);max-width:60ch;margin:20px auto 0}
+.ways{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 28px;align-items:center;margin-top:32px}
+.btn.ghost{background:transparent;color:var(--lila);padding-inline:6px}
+.close .mail{font-size:14px}
+
+/* dislexia: OpenDyslexic ya llega por wm-base; aquí solo se ajustan tamaños */
+:root.dys .art .body{font-size:17px;line-height:1.85}
+:root.dys .art-head h1{font-size:clamp(30px,4.2vw,56px);line-height:1.15}
+:root.dys .paper .t{font-style:normal}
+
+@media (max-width:1060px){
+  .art .grid{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static;margin-bottom:40px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:#fff9ef}
+  .art .body{margin-inline:auto}
+}
+@media (max-width:700px){
+  .rules,.author .creds{grid-template-columns:minmax(0,1fr)}
+  .art .body{font-size:17px}
+  .tbl table{min-width:560px}
+}

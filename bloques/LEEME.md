@@ -9,6 +9,12 @@ todas las páginas que tengan la marca correspondiente y avisa a Bing (IndexNow)
 | `transparencia.html` | `<!-- bloque:transparencia -->` … `<!-- /bloque:transparencia -->` |
 | `quien-escribe.html` | `<!-- bloque:quien-escribe -->` … `<!-- /bloque:quien-escribe -->` (los enlaces relacionados de cada artículo quedan fuera) |
 | `pie.html` | `<!-- bloque:pie -->` … `<!-- /bloque:pie -->` |
+| `pie-v2.html` / `pie-v2-en.html` | Pie del diseño nuevo (artículos migrados a `css/lectura.css`), en español e inglés |
+| `transparencia-en.html` | Nota de transparencia en inglés |
+| `quien-escribe-en.html` | Autora en inglés |
+
+Artículos en inglés: `/en/blog/<slug-en>/`, con hreflang recíproco hacia su versión en `/blog/<slug>/`.
+Para pasar un artículo al diseño nuevo: `python3 scripts/migrar_articulo.py blog/<slug>/index.html [URL en inglés]`.
 
 El contenido se escribe dentro del HTML de cada página (no se carga con JavaScript)
 para que ChatGPT, Claude, Perplexity y Google lo lean.
