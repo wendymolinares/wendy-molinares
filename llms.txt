@@ -113,6 +113,7 @@ Respuestas de Wendy a lo que los dueños de negocio preguntan sobre IA, con fuen
 ## Páginas
 
 - [Inicio](https://wendymolinares.com/): perfil, investigación, resultados, temas y preguntas frecuentes.
+- [Inteligencia artificial de marca blanca para agencias](https://wendymolinares.com/ia-para-agencias/): qué es SuperStack OS (plataforma que Wendy cofundó), sus 12 capacidades en cuatro capítulos (Conecta, Construye, Activa, Orquesta), los servicios de Wendy (configuración de marca blanca, integraciones Done for You, orientación técnica y capacitación), sus límites y cuatro compromisos de IA ética. Versión en inglés: https://wendymolinares.com/en/ai-for-agencies/
 - [Guía rápida de implementación ética de IA en tu negocio](https://wendymolinares.com/ia-etica-en-negocios/): tres reglas, ejemplos de lo que se vale y lo que no, y textos listos para copiar.
 - [Blog](https://wendymolinares.com/blog/): un artículo nuevo cada semana.
 - [Contacto](https://wendymolinares.com/contacto/).

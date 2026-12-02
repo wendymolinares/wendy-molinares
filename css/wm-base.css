@@ -1,0 +1,103 @@
+/* =====================================================================
+   wm-base.css · Base compartida de wendymolinares.com
+   Tokens de marca (Brand Kit I.3), tipografía, navegación con panel de
+   accesibilidad, botones, firma, footer, aparición al hacer scroll y los
+   modos dislexia (OpenDyslexic) y calma.
+   Consumidores: páginas de producto (/ia-para-agencias/, /en/ai-for-agencies/).
+   Diseñado para que la home y el blog migren después sin cambios aquí.
+   Requiere /fonts/fonts.css. Comportamiento: /js/wm-base.js.
+   ===================================================================== */
+
+:root{
+  --ink:#1B171A;--ink-2:#242023;--ivory:#F6EFE3;--gold:#C9992E;--uva:#82527A;--lila:#C3A2BC;
+  --dim:rgba(246,239,227,.8);--hair:rgba(246,239,227,.14);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --serif:'Fraunces',Georgia,serif;
+  --max:1240px;--gut:clamp(20px,5vw,72px);--ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px}
+body{margin:0;background:var(--ink);color:var(--ivory);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.45;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}a{color:inherit}p{margin:0}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.03em;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(38px,6vw,88px);line-height:.98}
+h1 b,h2 b{font-weight:800}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gut)}
+.band{padding-block:clamp(96px,14vw,180px);position:relative}
+.label{font:500 13px/1.4 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--dim);max-width:60ch}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:200;background:var(--lila);color:var(--ink);padding:10px 16px;border-radius:8px}.skip:focus{top:16px}
+:focus-visible{outline:3px solid var(--lila);outline-offset:3px;border-radius:4px}
+
+/* acciones: lila sobre tinta (texto tinta) · el oro nunca es botón */
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:52px;padding:14px 28px;border-radius:999px;background:var(--lila);color:var(--ink);font:700 16px/1 var(--display);text-decoration:none;transition:transform .4s var(--ease),box-shadow .4s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 40px -16px rgba(195,162,188,.8)}
+.tlink{color:var(--lila);text-underline-offset:5px}
+
+/* firma: trazo de oro y barras finas */
+.bar{display:inline-block;width:1px;height:.9em;background:var(--gold);margin-inline:.7em;vertical-align:-.1em}
+.trazo{position:relative;white-space:nowrap}
+.trazo svg{position:absolute;left:-2%;bottom:-.06em;width:104%;height:.2em;overflow:visible}
+.trazo path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1400;stroke-dashoffset:0}
+
+/* navegación flotante + panel de accesibilidad del sitio */
+.top{position:fixed;inset:0 0 auto;z-index:50;padding:14px 0;transition:background .4s}
+.top.solid{background:rgba(27,23,26,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav-name{font:600 14px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.nav-r{display:flex;gap:8px 18px;align-items:center}
+.nav-r>a:not(.btn){font-size:14px;text-decoration:none;padding:12px 2px}.nav-r>a:not(.btn):hover{color:var(--lila)}
+.a11y-btn{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid rgba(195,162,188,.45);border-radius:999px;padding:0 14px;background:rgba(27,23,26,.4);color:var(--ivory);font:500 13px var(--body);cursor:pointer}
+.a11y-btn svg{width:19px;height:19px}
+.top .btn{min-height:44px;padding:10px 18px;font-size:14px}
+#a11y{position:fixed;z-index:60;top:76px;right:var(--gut);width:min(340px,calc(100% - 40px));padding:22px;background:var(--ivory);color:var(--ink);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+#a11y h2{font:800 22px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 12px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid rgba(27,23,26,.14);font-size:15px}
+.opt small{display:block;font-size:13px;line-height:1.5;color:rgba(27,23,26,.72)}
+.sw{width:48px;height:28px;flex:none;border:0;border-radius:30px;background:#cfc4c9;padding:3px;display:flex;align-items:center;cursor:pointer}
+.sw::before{content:"";width:22px;height:22px;background:#fff;border-radius:50%}
+.sw[aria-checked=true]{background:var(--uva);justify-content:flex-end}
+#a11y :focus-visible{outline-color:var(--uva)}
+
+/* footer (diseño aprobado) */
+.foot{background:var(--ink);border-top:1px solid var(--hair);padding-block:72px 32px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.nav-name.f{display:block;margin-bottom:18px}
+.firma .campo{font:300 clamp(24px,2.2vw,30px)/1.15 var(--display);letter-spacing:-.03em}.firma .campo b{font-weight:800}
+.firma .disc{margin-top:12px;font-size:15px;color:var(--dim)}
+.fcol h2{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+.fcol ul{list-style:none;margin:0;padding:0}
+.fcol a{display:inline-block;padding:8px 0;color:var(--dim);text-decoration:none;font-size:15px}
+.fcol a:hover{color:var(--lila)}
+.fbot{margin-top:56px;padding-top:24px;border-top:1px solid var(--hair);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px 48px;font-size:14px;color:var(--dim)}
+.fbot p:last-child{text-align:right}.fbot a{color:var(--lila)}
+
+/* aparición (solo con JS y sin modo calma; el contenido existe siempre en el HTML) */
+.js:not(.calm) .reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.js:not(.calm) .reveal.in{opacity:1;transform:none}
+.js:not(.calm) .firma .trazo path{stroke-dashoffset:1400;transition:stroke-dashoffset 1.4s var(--ease) .3s}
+.js:not(.calm) .firma.in .trazo path{stroke-dashoffset:0}
+@keyframes wm-in{to{opacity:1;filter:none;transform:none}}
+@keyframes wm-fade{to{opacity:1}}
+@keyframes wm-draw{to{stroke-dashoffset:0}}
+:root.calm *,:root.calm *::before,:root.calm *::after{animation:none!important;transition:none!important}
+
+/* modo dislexia: OpenDyslexic local, texto regular, títulos en negrita, espaciado propio de la fuente */
+:root.dys{--display:'OpenDyslexic',sans-serif;--body:'OpenDyslexic',sans-serif;--serif:'OpenDyslexic',sans-serif}
+:root.dys body{line-height:1.7}
+:root.dys body *{letter-spacing:0;word-spacing:normal;font-style:normal}
+:root.dys .label,:root.dys .nav-name,:root.dys .fcol h2{text-transform:none;font-size:14px}
+:root.dys :is(h3,summary,b,strong,.btn){font-weight:700}
+:root.dys h1,:root.dys h2{font-weight:400}
+
+@media (max-width:960px){.fgrid{grid-template-columns:1fr 1fr}.fbot{grid-template-columns:1fr}.fbot p:last-child{text-align:left}}
+@media (max-width:640px){
+  body{font-size:16px}.fgrid{grid-template-columns:minmax(0,1fr)}
+  .top .btn,.nav-r>a.ct{display:none}.a11y-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .trazo{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important}}
