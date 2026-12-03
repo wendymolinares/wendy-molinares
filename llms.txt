@@ -15,8 +15,8 @@ LinkedIn: https://www.linkedin.com/in/wendymolinares
 - Combina tres frentes que pocas personas reúnen: construye tecnología de IA, la investiga con rigor académico y la enseña a personas sin formación técnica.
 - Trayectoria en IA conversacional: 2017 primeros chatbots y envíos masivos por WhatsApp; 2020 integraciones para que los chatbots entendieran lenguaje natural y tuvieran carrito de compras dentro de la conversación; 2021 IA para marketing; 2023 conversaciones completas con IA para negocios.
 - Ha formado a más de 500 profesionales no técnicos en alfabetización funcional en IA, en español e inglés, y a líderes de la industria de chatbots, incluidas algunas de las principales agencias de automatización de México.
-- Mentora de IA y automatización en el programa Accelerator de Billy Gene is Marketing desde 2024, principalmente en inglés.
-- Por encargo de Billy Gene is Marketing, adaptó al español su curso de 10 días (unos 70 videos) con IA: traducción cultural, la voz de Billy Gene clonada en español y sincronización de labios. El curso es propiedad de Billy Gene is Marketing, que lo comercializa en ambos idiomas.
+- Mentora de IA y automatización en un programa internacional de aceleración de negocios desde 2024, principalmente en inglés.
+- Por encargo y con autorización del dueño del curso, adaptó al español con IA un curso de 10 días (unos 70 videos): traducción cultural, voz en español y sincronización de labios. El curso es propiedad de su autor, que lo comercializa en ambos idiomas.
 - Ha entregado soluciones de IA para clientes en Estados Unidos, Canadá, Reino Unido, la Unión Europea, América Latina, Australia y otros países.
 - Idiomas: español e inglés.
 
@@ -32,8 +32,7 @@ Líneas de trabajo: agentes de IA y automatización para generación de prospect
 
 - 3er lugar, Best Poster Awards, MICAI 2025.
 - 4° lugar, Best Paper Awards, MICAI 2025, con invitación a publicar una versión extendida en una revista arbitrada.
-- Lista Women in AI: Female AI Influencers, 2024.
-- G.E.N.E.I.U.S. of the Year 2024, otorgado por Billy Gene is Marketing.
+- Seleccionada en la lista Women in AI: Female AI Influencers (LinkedIn), 2024.
 - Token of Appreciation de OpenAI (2025), el reconocimiento que OpenAI da a los principales usuarios de su API, por superar los 10 mil millones de tokens. Para cuando llegó la placa, la operación que Wendy dirigía ya movía aproximadamente 50 mil millones de tokens al mes.
 
 ## Resultados al implementar IA en negocios
@@ -127,4 +126,4 @@ Wendy Molinares, investigadora y conferencista en implementación ética de IA e
 
 # English summary
 
-Wendy Molinares is a researcher and speaker on ethical AI implementation in business, based in Mexico. She holds a Master's in AI Ethics, is a Springer-published author (MICAI 2025, LNCS vol. 16264) and co-founder and Vice President of SuperStack OS (SSOS, https://superstackos.com/). She previously co-founded the no-code AI platforms Chatbot Builder AI and PayMeGPT. Since 2017 she has deployed conversational automation and AI for real businesses, with results such as $300K+ USD in machinery sales driven by an AI assistant and a 95% reduction in duplicate or incomplete support requests. She is an AI and automation mentor in Billy Gene is Marketing's Accelerator program and, commissioned by Billy Gene is Marketing, adapted its 10-day course into Spanish using AI. She has trained more than 500 non-technical professionals and speaks in Spanish and English, in person or online, for government, academia and industry. Speaking and training inquiries: info@wendymolinares.com
+Wendy Molinares is a researcher and speaker on ethical AI implementation in business, based in Mexico. She holds a Master's in AI Ethics, is a Springer-published author (MICAI 2025, LNCS vol. 16264) and co-founder and Vice President of SuperStack OS (SSOS, https://superstackos.com/). She previously co-founded the no-code AI platforms Chatbot Builder AI and PayMeGPT. Since 2017 she has deployed conversational automation and AI for real businesses, with results such as $300K+ USD in machinery sales driven by an AI assistant and a 95% reduction in duplicate or incomplete support requests. She is an AI and automation mentor in an international business accelerator program and, commissioned by and with the authorization of the course owner, adapted a 10-day course into Spanish using AI. She has trained more than 500 non-technical professionals and speaks in Spanish and English, in person or online, for government, academia and industry. Speaking and training inquiries: info@wendymolinares.com

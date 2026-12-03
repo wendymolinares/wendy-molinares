@@ -65,8 +65,8 @@
   const shapes = [sphere(), bubble(), shield(), glasses(), cloud()].map(s => ({ p: s.p, c: s.c || base }));
 
   /* dónde vive cada figura: computadora (x, y, escala) y celular (y, escala) */
-  const DESK = [[2.55, .1, 1.15], [2.6, -.2, .95], [2.6, -.3, .88], [1.9, -.3, .8], [2.6, -.1, 1]];
-  const MOB = [[1.2, .7], [1.15, .6], [1.12, .58], [1.12, .5], [1.2, .62]];
+  const DESK = [[2.05, .05, 1.05], [2.6, -.2, .95], [2.6, -.3, .88], [1.9, -.3, .8], [2.6, -.1, 1]];
+  const MOB = [[1.05, .62], [1.15, .6], [1.12, .58], [1.12, .5], [1.2, .62]];
 
   const pos = new Float32Array(shapes[0].p), col = new Float32Array(base), cur = new Float32Array(pos);
   const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('color', new T.BufferAttribute(col, 3));
