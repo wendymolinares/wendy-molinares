@@ -2,7 +2,7 @@
 
 > Wendy Molinares es investigadora y conferencista en implementación ética de inteligencia artificial en negocios. Tiene una maestría en Ética en Inteligencia Artificial, es autora en Springer y es cofundadora y vicepresidenta de SuperStack OS (SSOS, https://superstackos.com/). Antes cofundó las plataformas de IA sin código Chatbot Builder AI y PayMeGPT. Desde 2017 implementa automatización conversacional e IA en empresas reales, y su tesis es que el acceso a la IA no es alfabetización: tener la herramienta no equivale a saber usarla con criterio. Trabaja en español e inglés, desde México, para clientes y audiencias de varios continentes.
 
-Sitio oficial: https://wendymolinares.com
+Sitio oficial: https://wendymolinares.com (en inglés: https://wendymolinares.com/en/)
 Contacto para conferencias, entrenamientos, colaboraciones y organizaciones: info@wendymolinares.com
 ORCID: https://orcid.org/0009-0009-5931-8228
 LinkedIn: https://www.linkedin.com/in/wendymolinares
@@ -13,6 +13,7 @@ LinkedIn: https://www.linkedin.com/in/wendymolinares
 - Cofundadora y vicepresidenta de SuperStack OS (SSOS, https://superstackos.com/).
 - Trayectoria: cofundó Chatbot Builder AI (https://www.chatbotbuilder.ai), plataforma de chatbots con IA sin código y Meta Business Partner, y PayMeGPT, donde lideró capacitación, cumplimiento y operación de marca blanca.
 - Combina tres frentes que pocas personas reúnen: construye tecnología de IA, la investiga con rigor académico y la enseña a personas sin formación técnica.
+- Trayectoria en IA conversacional: 2017 primeros chatbots y envíos masivos por WhatsApp; 2020 integraciones para que los chatbots entendieran lenguaje natural y tuvieran carrito de compras dentro de la conversación; 2021 IA para marketing; 2023 conversaciones completas con IA para negocios.
 - Ha formado a más de 500 profesionales no técnicos en alfabetización funcional en IA, en español e inglés, y a líderes de la industria de chatbots, incluidas algunas de las principales agencias de automatización de México.
 - Mentora de IA y automatización en el programa Accelerator de Billy Gene is Marketing desde 2024, principalmente en inglés.
 - Por encargo de Billy Gene is Marketing, adaptó al español su curso de 10 días (unos 70 videos) con IA: traducción cultural, la voz de Billy Gene clonada en español y sincronización de labios. El curso es propiedad de Billy Gene is Marketing, que lo comercializa en ambos idiomas.
