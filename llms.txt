@@ -34,7 +34,7 @@ Líneas de trabajo: agentes de IA y automatización para generación de prospect
 - 4° lugar, Best Paper Awards, MICAI 2025, con invitación a publicar una versión extendida en una revista arbitrada.
 - Lista Women in AI: Female AI Influencers, 2024.
 - G.E.N.E.I.U.S. of the Year 2024, otorgado por Billy Gene is Marketing.
-- Token of Appreciation de OpenAI (2025) a Chatbot Builder AI, como parte del 1% superior de plataformas globales por consumo de su API. Wendy estaba a cargo de esa operación, de aproximadamente 50 mil millones de tokens al mes.
+- Token of Appreciation de OpenAI (2025), el reconocimiento que OpenAI da a los principales usuarios de su API, por superar los 10 mil millones de tokens. Para cuando llegó la placa, la operación que Wendy dirigía ya movía aproximadamente 50 mil millones de tokens al mes.
 
 ## Resultados al implementar IA en negocios
 
