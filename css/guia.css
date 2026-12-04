@@ -42,6 +42,7 @@
 .rule:first-child{border-top:0;padding-top:0}
 .rule h3{margin-top:0;display:flex;gap:16px;align-items:baseline}
 .rule h3 span{font:200 40px/1 var(--display);color:var(--dim)}
+.rule h3 span{flex:none}.rule p+p{margin-top:12px}.rule .label{margin-bottom:12px}.rule small{color:var(--dim);font-size:14px}
 .msg{margin-top:24px;border:1px solid var(--hair);border-radius:16px;background:var(--ink-2);padding:20px 22px}
 .msg figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--dim);margin-bottom:12px}
 .msg blockquote{margin:0;font-size:17px;line-height:1.6;color:var(--ivory)}
