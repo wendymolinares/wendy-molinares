@@ -1,5 +1,5 @@
 /* home-3d.js · Escena de partículas de la portada (ES y EN)
-   Cada sección con data-shape="n" pide una figura: 0 planeta, 1 conversación, 2 escudo,
+   Cada sección con data-shape="n" pide una figura: 0 cerebro, 1 conversación, 2 escudo,
    3 lentes de piña de Wendy, 4 nube. Respeta el modo calma (clase .calm en <html>, también
    el movimiento reducido del sistema) y se pausa cuando la pestaña no está visible.
    El contenido de la página no depende de este archivo: sin él, todo se lee igual.
@@ -35,7 +35,26 @@
   const base = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) { const r = rnd(); if (r < .06) tmp.copy(C.oro); else if (r < .12) tmp.copy(C.marfil); else tmp.copy(C.uva).lerp(C.lila, rnd()); base.set([tmp.r, tmp.g, tmp.b], i * 3) }
 
-  function sphere() { const a = []; for (let i = 0; i < N; i++) { if (i % 9 === 0) { const t = rnd() * Math.PI * 2, r = 2.45 + gauss() * .05; a.push(Math.cos(t) * r, gauss() * .04, Math.sin(t) * r); continue } const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), th = i * 2.39996, k = 1.75 + gauss() * .03; a.push(Math.cos(th) * r * k, y * k, Math.sin(th) * r * k) } return { p: a } }
+  let netPts = new Float32Array(0);
+  function brain() {
+    const a = [], c = new Float32Array(N * 3), put = (i, x, y, z, col) => { a.push(x, y, z); c.set([col.r, col.g, col.b], i * 3) };
+    const RX = 1.7, RY = 1.02, RZ = .74, CZ = .58, CY = .14;
+    const dir = () => { const x = gauss(), y = gauss(), z = gauss(), n = Math.hypot(x, y, z) || 1; return [x / n, y / n, z / n] };
+    const surf = s => { let ux, uy, uz, g; do { [ux, uy, uz] = dir(); g = Math.sin(9 * ux + 3 * Math.sin(7 * uy)) * Math.sin(8 * uy + 3 * Math.sin(6 * uz)) } while (g < -.15 && rnd() < .65);
+      let x = ux * RX * (1 + .05 * g), y = CY + uy * RY * (1 + .05 * g), z = s * CZ + uz * RZ * (1 + .05 * g);
+      if (s * z < .05) z = s * (.05 + Math.abs(gauss()) * .03);
+      if (y < -.68) y = -.68 + gauss() * .02;
+      return [x, y, z] };
+    const cbl = () => { const [ux, uy, uz] = dir(); return [-1.02 + ux * .58, -.72 + uy * .32, uz * .8] };
+    const nodes = []; for (let k = 0; k < 200; k++) nodes.push(k < 182 ? surf(k % 2 ? 1 : -1) : cbl());
+    const seen = new Set(), seg = [];
+    nodes.forEach((p, i) => nodes.map((q, j) => [j, Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])]).filter(([j]) => j !== i).sort((u, v) => u[1] - v[1]).slice(0, 3).forEach(([j]) => { const key = Math.min(i, j) + '-' + Math.max(i, j); if (!seen.has(key)) { seen.add(key); seg.push(...p, ...nodes[j]) } }));
+    netPts = new Float32Array(seg);
+    for (let i = 0; i < N; i++) { const r = rnd();
+      if (r < .1) { const [x, y, z] = cbl(); tmp.copy(C.uva).lerp(C.lila, rnd()); put(i, x, y + Math.sin(x * 30) * .015, z, tmp); continue }
+      if (r < .18) { const [x, y, z] = nodes[Math.floor(rnd() * nodes.length)]; tmp.copy(rnd() < .45 ? C.sol : C.marfil); put(i, x + gauss() * .025, y + gauss() * .025, z + gauss() * .025, tmp); continue }
+      const [x, y, z] = surf(rnd() < .5 ? -1 : 1), k = rnd(); if (k < .04) tmp.copy(C.oro); else if (k < .1) tmp.copy(C.marfil); else tmp.copy(C.uva).lerp(C.lila, rnd()); put(i, x, y, z, tmp) }
+    return { p: a, c } }
   function bubble() { const a = [], w = 2.1, h = 1.35, rr = .55; const inside = (x, y) => { const dx = Math.max(Math.abs(x) - (w - rr), 0), dy = Math.max(Math.abs(y) - (h - rr), 0); return dx * dx + dy * dy <= rr * rr };
     for (let i = 0; i < N; i++) { const m = i % 10; let x, y;
       if (m < 3) { const d = Math.floor(rnd() * 3), t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .22; a.push((d - 1) * .72 + Math.cos(t) * r, .05 + Math.sin(t) * r, gauss() * .15); continue }
@@ -62,7 +81,7 @@
       const u = rnd(); tmp.copy(C.oro); put(i, s * (CX + A * .98), .18 + gauss() * .04, -u * 2.2, tmp) }
     return { p: a, c } }
   function cloud() { const a = []; for (let i = 0; i < N; i++) { const t = rnd() * Math.PI * 2, r = 2.2 + gauss() * 1.6; a.push(Math.cos(t) * r, gauss() * 2.4, Math.sin(t) * r * .6) } return { p: a } }
-  const shapes = [sphere(), bubble(), shield(), glasses(), cloud()].map(s => ({ p: s.p, c: s.c || base }));
+  const shapes = [brain(), bubble(), shield(), glasses(), cloud()].map(s => ({ p: s.p, c: s.c || base }));
 
   /* dónde vive cada figura: computadora (x, y, escala) y celular (y, escala) */
   const DESK = [[2.05, .05, 1.05], [2.6, -.2, .95], [2.6, -.3, .88], [1.9, -.3, .8], [2.6, -.1, 1]];
@@ -75,6 +94,8 @@
   const grp = new T.Group(); grp.add(new T.Points(geo, mat)); scene.add(grp);
   const ring = new T.Mesh(new T.TorusGeometry(2.9, .006, 8, 200), new T.MeshBasicMaterial({ color: 0xC9992E, transparent: true, opacity: .5 })); ring.rotation.x = 1.25; grp.add(ring);
   const ring2 = new T.Mesh(new T.TorusGeometry(3.4, .004, 8, 200), new T.MeshBasicMaterial({ color: 0xC3A2BC, transparent: true, opacity: .28 })); ring2.rotation.x = 1.1; ring2.rotation.y = .4; grp.add(ring2);
+  const netGeo = new T.BufferGeometry(); netGeo.setAttribute('position', new T.BufferAttribute(netPts, 3));
+  const net = new T.LineSegments(netGeo, new T.LineBasicMaterial({ color: 0xC3A2BC, transparent: true, opacity: .38, blending: T.AdditiveBlending, depthWrite: false })); grp.add(net);
 
   let M = false;
   function size() { const w = innerWidth, h = innerHeight; M = w < 900; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
@@ -106,11 +127,11 @@
     const glassesOn = (a === 3 && e < .5) || (b === 3 && e >= .5);
     const spin = (a === 0 && b === 0) ? tt * .12 : glassesOn ? -.28 + Math.sin(tt * .5) * .12 : Math.sin(tt * .25) * .25;
     grp.rotation.y = spin + mx * .8; grp.rotation.x = my * .45 + (glassesOn ? .08 : 0);
-    const ro = Math.max(0, 1 - (a === 0 ? e : 1)); ring.material.opacity = .5 * ro; ring2.material.opacity = .28 * ro; ring.rotation.z = tt * .2; ring2.rotation.z = -tt * .15;
+    const ro = Math.max(0, 1 - (a === 0 ? e : 1)); ring.material.opacity = .5 * ro; ring2.material.opacity = .28 * ro; net.material.opacity = .38 * ro; ring.rotation.z = tt * .2; ring2.rotation.z = -tt * .15;
     R.render(scene, cam);
     requestAnimationFrame(frame);
   }
-  function still() { const [a] = target(), p = place(a); pos.set(shapes[a].p); cur.set(shapes[a].p); col.set(shapes[a].c); geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true; gp[0] = p[0]; gp[1] = p[1]; gp[2] = p[2]; grp.position.set(p[0], p[1], 0); grp.scale.setScalar(p[2]); grp.rotation.set(0, a === 3 ? -.3 : -.2, 0); ring.material.opacity = a === 0 ? .5 : 0; ring2.material.opacity = a === 0 ? .28 : 0; R.render(scene, cam) }
+  function still() { const [a] = target(), p = place(a); pos.set(shapes[a].p); cur.set(shapes[a].p); col.set(shapes[a].c); geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true; gp[0] = p[0]; gp[1] = p[1]; gp[2] = p[2]; grp.position.set(p[0], p[1], 0); grp.scale.setScalar(p[2]); grp.rotation.set(0, a === 3 ? -.3 : -.2, 0); ring.material.opacity = a === 0 ? .5 : 0; ring2.material.opacity = a === 0 ? .28 : 0; net.material.opacity = a === 0 ? .38 : 0; R.render(scene, cam) }
   function go() { if (isCalm()) { still(); return } if (!running && !document.hidden) { running = true; requestAnimationFrame(frame) } }
   addEventListener('scroll', () => { if (isCalm()) still() }, { passive: true });
   addEventListener('resize', () => { if (isCalm()) still() });

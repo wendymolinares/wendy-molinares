@@ -126,12 +126,14 @@ main{position:relative;z-index:2}
 :root.dys .hero h1{font-size:clamp(34px,4.6vw,64px)}
 :root.dys .num strong{font-size:clamp(28px,3vw,44px)}
 
+#problemas,#problems{padding-bottom:clamp(48px,6vw,88px)}#trayectoria,#track-record{padding-top:clamp(56px,7vw,104px)}
 @media (max-width:1100px){.creds{grid-template-columns:repeat(3,minmax(0,1fr))}.creds div:nth-child(4){border-left:0;padding-left:0}.creds div:nth-child(n+4){border-top:1px solid var(--hair)}.road{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}.road::before{display:none}}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0;padding-top:88px;gap:0}
   .portrait{order:-1;margin-bottom:8px}.portrait img{width:min(46%,180px)}
   .hero .copy{padding-bottom:48px}
   .sec{padding-top:min(52svh,460px)}
+  #trayectoria,#track-record{padding-top:min(24svh,220px)}
   .creds{grid-template-columns:repeat(2,minmax(0,1fr))}.creds div{padding:16px 12px 16px 0!important;border-left:0!important;border-top:0!important;border-bottom:1px solid var(--hair)}.creds div:last-child{grid-column:1/-1;border-bottom:0}
   .nums{grid-template-columns:repeat(2,minmax(0,1fr))}.num:nth-child(3){border-left:0;padding-left:0}.num:nth-child(n+3){border-top:1px solid var(--hair)}
   .road{grid-template-columns:1fr;gap:0}.road::before{display:block;left:6px;right:auto;top:0;bottom:0;width:1px;height:auto}.st{padding:0 0 26px 34px}
