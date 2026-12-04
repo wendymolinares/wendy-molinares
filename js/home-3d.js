@@ -1,5 +1,5 @@
 /* home-3d.js · Escena de partículas de la portada (ES y EN)
-   Cada sección con data-shape="n" pide una figura: 0 planeta, 1 conversación, 2 escudo,
+   Cada sección con data-shape="n" pide una figura: 0 cerebro, 1 conversación, 2 escudo,
    3 lentes de piña de Wendy, 4 nube. Respeta el modo calma (clase .calm en <html>, también
    el movimiento reducido del sistema) y se pausa cuando la pestaña no está visible.
    El contenido de la página no depende de este archivo: sin él, todo se lee igual.
@@ -35,7 +35,23 @@
   const base = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) { const r = rnd(); if (r < .06) tmp.copy(C.oro); else if (r < .12) tmp.copy(C.marfil); else tmp.copy(C.uva).lerp(C.lila, rnd()); base.set([tmp.r, tmp.g, tmp.b], i * 3) }
 
-  function sphere() { const a = []; for (let i = 0; i < N; i++) { if (i % 9 === 0) { const t = rnd() * Math.PI * 2, r = 2.45 + gauss() * .05; a.push(Math.cos(t) * r, gauss() * .04, Math.sin(t) * r); continue } const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), th = i * 2.39996, k = 1.75 + gauss() * .03; a.push(Math.cos(th) * r * k, y * k, Math.sin(th) * r * k) } return { p: a } }
+  function brain() {
+    const a = [], c = new Float32Array(N * 3), put = (i, x, y, z, col) => { a.push(x, y, z); c.set([col.r, col.g, col.b], i * 3) };
+    const RX = 1.7, RY = 1.02, RZ = .74, CZ = .58, CY = .12;
+    const surf = s => { let ux, uy, uz, g, n; do { ux = gauss(); uy = gauss(); uz = gauss(); n = Math.hypot(ux, uy, uz) || 1; ux /= n; uy /= n; uz /= n; g = Math.sin(9 * ux + 3 * Math.sin(7 * uy)) * Math.sin(8 * uy + 3 * Math.sin(6 * uz)) } while (g < -.15 && rnd() < .65);
+      let x = ux * RX * (1 + .05 * g), y = CY + uy * RY * (1 + .05 * g), z = s * CZ + uz * RZ * (1 + .05 * g);
+      if (s * z < .05) z = s * (.05 + Math.abs(gauss()) * .03);
+      if (y < -.72) y = -.72 + gauss() * .02;
+      return [x, y, z] };
+    const nodes = []; for (let k = 0; k < 46; k++) { const [x, y, z] = surf(k % 2 ? 1 : -1); nodes.push([x * .8, (y - CY) * .8 + CY, z * .8]) }
+    const edges = []; nodes.forEach((p, i) => nodes.forEach((q, j) => { if (j > i && Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < .95) edges.push([p, q]) }));
+    for (let i = 0; i < N; i++) { const r = rnd();
+      if (r < .09) { const t = rnd() * Math.PI * 2, v = Math.acos(rnd() * 2 - 1), sx = Math.sin(v) * Math.cos(t); tmp.copy(C.uva).lerp(C.lila, rnd()); put(i, -1.05 + sx * .62, -.74 + Math.cos(v) * .36 + Math.sin(sx * 30) * .02, Math.sin(v) * Math.sin(t) * .82, tmp); continue }
+      if (r < .12) { const t = rnd(), th = rnd() * Math.PI * 2; tmp.copy(C.lila); put(i, -.35 - t * .2 + Math.cos(th) * .16, -.75 - t * .7, Math.sin(th) * .16, tmp); continue }
+      if (r < .145) { const [x, y, z] = nodes[Math.floor(rnd() * nodes.length)]; tmp.copy(C.sol).lerp(C.marfil, rnd() * .5); put(i, x + gauss() * .05, y + gauss() * .05, z + gauss() * .05, tmp); continue }
+      if (r < .27 && edges.length) { const [p, q] = edges[Math.floor(rnd() * edges.length)], t = rnd(); if (rnd() < .5) tmp.copy(C.sol); else tmp.copy(C.oro).lerp(C.marfil, rnd() * .4); put(i, p[0] + (q[0] - p[0]) * t + gauss() * .01, p[1] + (q[1] - p[1]) * t + gauss() * .01, p[2] + (q[2] - p[2]) * t + gauss() * .01, tmp); continue }
+      const [x, y, z] = surf(rnd() < .5 ? -1 : 1), k = rnd(); if (k < .05) tmp.copy(C.oro); else if (k < .1) tmp.copy(C.marfil); else tmp.copy(C.uva).lerp(C.lila, rnd()); put(i, x, y, z, tmp) }
+    return { p: a, c } }
   function bubble() { const a = [], w = 2.1, h = 1.35, rr = .55; const inside = (x, y) => { const dx = Math.max(Math.abs(x) - (w - rr), 0), dy = Math.max(Math.abs(y) - (h - rr), 0); return dx * dx + dy * dy <= rr * rr };
     for (let i = 0; i < N; i++) { const m = i % 10; let x, y;
       if (m < 3) { const d = Math.floor(rnd() * 3), t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .22; a.push((d - 1) * .72 + Math.cos(t) * r, .05 + Math.sin(t) * r, gauss() * .15); continue }
@@ -62,7 +78,7 @@
       const u = rnd(); tmp.copy(C.oro); put(i, s * (CX + A * .98), .18 + gauss() * .04, -u * 2.2, tmp) }
     return { p: a, c } }
   function cloud() { const a = []; for (let i = 0; i < N; i++) { const t = rnd() * Math.PI * 2, r = 2.2 + gauss() * 1.6; a.push(Math.cos(t) * r, gauss() * 2.4, Math.sin(t) * r * .6) } return { p: a } }
-  const shapes = [sphere(), bubble(), shield(), glasses(), cloud()].map(s => ({ p: s.p, c: s.c || base }));
+  const shapes = [brain(), bubble(), shield(), glasses(), cloud()].map(s => ({ p: s.p, c: s.c || base }));
 
   /* dónde vive cada figura: computadora (x, y, escala) y celular (y, escala) */
   const DESK = [[2.05, .05, 1.05], [2.6, -.2, .95], [2.6, -.3, .88], [1.9, -.3, .8], [2.6, -.1, 1]];
