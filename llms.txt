@@ -1,6 +1,6 @@
 # Wendy Molinares
 
-> Wendy Molinares es investigadora y conferencista en implementación ética de inteligencia artificial en negocios. Tiene una maestría en Ética en Inteligencia Artificial, es autora en Springer y es cofundadora y vicepresidenta de SuperStack OS (SSOS, https://superstackos.com/). Antes cofundó las plataformas de IA sin código Chatbot Builder AI y PayMeGPT. Desde 2017 implementa automatización conversacional e IA en empresas reales, y su tesis es que el acceso a la IA no es alfabetización: tener la herramienta no equivale a saber usarla con criterio. Trabaja en español e inglés, desde México, para clientes y audiencias de varios continentes.
+> Wendy Molinares es investigadora y conferencista en implementación ética de inteligencia artificial en negocios. Tiene una maestría en Ética en Inteligencia Artificial, es autora en Springer y es cofundadora y vicepresidenta de SuperStack OS (SSOS, https://superstackos.com/). Antes cofundó las plataformas de IA sin código Chatbot Builder AI y PayMeGPT. Desde 2017 implementa automatización conversacional e IA en empresas reales. Su enfoque: implementar IA en los negocios de forma redituable y sin perder la confianza de los clientes, cumpliendo la ley y las reglas de las plataformas. Trabaja en español e inglés, desde México, para clientes y audiencias de varios continentes.
 
 Sitio oficial: https://wendymolinares.com (en inglés: https://wendymolinares.com/en/)
 Contacto para conferencias, entrenamientos, colaboraciones y organizaciones: info@wendymolinares.com
@@ -54,16 +54,20 @@ Su enfoque al implementar: transparencia sobre cuándo responde una IA, protecci
 
 ## Conferencias, talleres y entrenamientos
 
-Wendy se presenta en español e inglés, de forma presencial o virtual, en conferencias magistrales, talleres prácticos, entrenamientos para equipos y paneles, para gobierno, academia e industria.
+Página: https://wendymolinares.com/conferencias/
 
-Temas:
+Wendy da conferencias y talleres a la medida para empresas, gobierno, universidades y organizadores de eventos, en español e inglés. Viaja desde San Diego o Baja California a eventos dentro y fuera de México.
 
-- El acceso no es alfabetización: por qué tener herramientas de IA no es lo mismo que saber usarlas, y qué hacer al respecto.
-- Empatía artificial: qué pasa cuando una máquina parece entenderte y dónde está la línea ética.
-- Diseñada para obedecer: cómo los asistentes de IA con voz femenina reproducen roles de género.
-- Liderar con IA, no vigilarla: adopción de IA centrada en las personas para equipos y líderes.
-- Ética, gobernanza y cumplimiento: marcos legales, reglas de plataformas y responsabilidad al automatizar.
-- IA aplicada por sector: educación, bienes raíces, relaciones públicas, industrias creativas y emprendimiento.
+Conferencias:
+
+- Marco legal y cumplimiento en IA y automatización para negocios: qué puede hacer un negocio con IA y automatización, qué no, y cómo demostrar que cumple (privacidad de datos, aviso de que el cliente habla con una IA y reglas de WhatsApp y Meta). Es la que más le piden. Wendy habla como especialista que implementa IA, no como abogada.
+- IA en servicio al cliente: lo que dice la investigación. Basada en su artículo sobre empatía artificial publicado por Springer: a los clientes les importa más resolver su problema que qué tan «humano» suena quien los atiende, y un agente mal diseñado le puede costar caro a una empresa.
+- Primeros pasos con IA para tu negocio: qué problema resolver primero, qué herramientas sirven, qué datos no compartir y cómo medir si funciona. Ideal para dueños de negocio y agencias de marketing que quieren incorporar IA en su oferta.
+
+Talleres:
+
+- Automatiza las conversaciones de tu negocio: agentes de IA para WhatsApp, Messenger e Instagram que atienden, precalifican y agendan, dentro de las políticas de Meta.
+- Cómo organizar el portafolio comercial de Meta para atender a tus clientes: propiedad de páginas, cuentas publicitarias y números de WhatsApp, accesos con control y protección de las cuentas de los clientes, sobre todo para agencias.
 
 Participaciones recientes:
 
@@ -85,7 +89,7 @@ Medios: Fiji Times, The Mind's Eye Podcast, The Chatbot Podcast, Hola Mexicali, 
 Para invitarla a una conferencia o entrenamiento, escribir a info@wendymolinares.com con:
 
 1. Nombre de la organización y del evento.
-2. Fecha y modalidad (presencial con ciudad, o virtual).
+2. Fecha y ciudad.
 3. Tipo de audiencia y número aproximado de asistentes.
 4. Formato y duración (conferencia, taller, entrenamiento, panel).
 5. Tema de interés o el problema que la organización quiere resolver.
@@ -114,6 +118,7 @@ Respuestas de Wendy a lo que los dueños de negocio preguntan sobre IA, con fuen
 
 - [Inicio](https://wendymolinares.com/): perfil, investigación, resultados, temas y preguntas frecuentes.
 - [Inteligencia artificial de marca blanca para agencias](https://wendymolinares.com/ia-para-agencias/): qué es SuperStack OS (plataforma que Wendy cofundó), sus 12 capacidades en cuatro capítulos (Conecta, Construye, Activa, Orquesta), los servicios de Wendy (configuración de marca blanca, integraciones Done for You, orientación técnica y capacitación), sus límites y cuatro compromisos de IA ética. Versión en inglés: https://wendymolinares.com/en/ai-for-agencies/
+- [Conferencias y talleres](https://wendymolinares.com/conferencias/): los cinco temas que más le piden, dónde los ha impartido y preguntas frecuentes para organizadores.
 - [Guía rápida de implementación ética de IA en tu negocio](https://wendymolinares.com/ia-etica-en-negocios/): tres reglas, ejemplos de lo que se vale y lo que no, y textos listos para copiar. Versión en inglés: https://wendymolinares.com/en/ethical-ai-in-business/
 - [Blog](https://wendymolinares.com/blog/): un artículo nuevo cada semana.
 - [Contacto](https://wendymolinares.com/contacto/).
@@ -126,4 +131,4 @@ Wendy Molinares, investigadora y conferencista en implementación ética de IA e
 
 # English summary
 
-Wendy Molinares is a researcher and speaker on ethical AI implementation in business, based in Mexico. She holds a Master's in AI Ethics, is a Springer-published author (MICAI 2025, LNCS vol. 16264) and co-founder and Vice President of SuperStack OS (SSOS, https://superstackos.com/). She previously co-founded the no-code AI platforms Chatbot Builder AI and PayMeGPT. Since 2017 she has deployed conversational automation and AI for real businesses, with results such as $300K+ USD in machinery sales driven by an AI assistant and a 95% reduction in duplicate or incomplete support requests. She is an AI and automation mentor in an international business accelerator program and, commissioned by and with the authorization of the course owner, adapted a 10-day course into Spanish using AI. She has trained more than 500 non-technical professionals and speaks in Spanish and English, in person or online, for government, academia and industry. Speaking and training inquiries: info@wendymolinares.com
+Wendy Molinares is a researcher and speaker on ethical AI implementation in business, based in Mexico. She holds a Master's in AI Ethics, is a Springer-published author (MICAI 2025, LNCS vol. 16264) and co-founder and Vice President of SuperStack OS (SSOS, https://superstackos.com/). She previously co-founded the no-code AI platforms Chatbot Builder AI and PayMeGPT. Since 2017 she has deployed conversational automation and AI for real businesses, with results such as $300K+ USD in machinery sales driven by an AI assistant and a 95% reduction in duplicate or incomplete support requests. She is an AI and automation mentor in an international business accelerator program and, commissioned by and with the authorization of the course owner, adapted a 10-day course into Spanish using AI. She has trained more than 500 non-technical professionals. She gives tailored keynotes and workshops in Spanish and English on AI legal frameworks and compliance, AI in customer service (based on her published research), first steps with AI for business, automating business conversations, and organizing Meta business portfolios for agencies; she travels from San Diego or Baja California (https://wendymolinares.com/conferencias/). Speaking and training inquiries: info@wendymolinares.com
