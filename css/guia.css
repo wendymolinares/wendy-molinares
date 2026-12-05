@@ -2,7 +2,7 @@
    guia.css · Guías y artículos largos (requiere wm-base.css y wm-editorial.css)
    Migas, datos del artículo, resumen de reglas, índice, prosa a dos columnas,
    frase destacada, textos para copiar, tabla Sí/No, cifras, pasos y lista de
-   verificación. Pensado para reutilizarse en el blog.
+   verificación.
    ===================================================================== */
 
 .crumbs ol{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;font-size:14px;color:var(--dim)}
