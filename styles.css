@@ -1,5 +1,3 @@
-/* Concept: a keynote in scroll form. Alternating black "stage" bands and white "paper" bands,
-   oversized tight sans, one warm gradient reserved for the key idea, scroll-scrubbed sticky scenes. */
 :root{
   --black:#000; --stage:#0A0A0B; --white:#FBFBFD; --paper:#F5F5F7;
   --ink:#1D1D1F; --gray:#6E6E73; --gray-d:#86868B; --line:#D2D2D7; --line-d:#2C2C2E;
