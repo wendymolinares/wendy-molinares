@@ -3,8 +3,6 @@
    Tokens de marca (Brand Kit I.3), tipografía, navegación con panel de
    accesibilidad, botones, firma, footer, aparición al hacer scroll y los
    modos dislexia (OpenDyslexic) y calma.
-   Consumidores: páginas de producto (/ia-para-agencias/, /en/ai-for-agencies/).
-   Diseñado para que la home y el blog migren después sin cambios aquí.
    Requiere /fonts/fonts.css. Comportamiento: /js/wm-base.js.
    ===================================================================== */
 
@@ -33,7 +31,7 @@ h1 b,h2 b{font-weight:800}
 .skip{position:absolute;left:16px;top:-60px;z-index:200;background:var(--lila);color:var(--ink);padding:10px 16px;border-radius:8px}.skip:focus{top:16px}
 :focus-visible{outline:3px solid var(--lila);outline-offset:3px;border-radius:4px}
 
-/* acciones: lila sobre tinta (texto tinta) · el oro nunca es botón */
+/* acciones */
 .btn{display:inline-flex;align-items:center;gap:.6em;min-height:52px;padding:14px 28px;border-radius:999px;background:var(--lila);color:var(--ink);font:700 16px/1 var(--display);text-decoration:none;transition:transform .4s var(--ease),box-shadow .4s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 18px 40px -16px rgba(195,162,188,.8)}
 .tlink{color:var(--lila);text-underline-offset:5px}
@@ -69,7 +67,7 @@ h1 b,h2 b{font-weight:800}
 .sw[aria-checked=true]{background:var(--uva);justify-content:flex-end}
 #a11y :focus-visible{outline-color:var(--uva)}
 
-/* footer (diseño aprobado) */
+/* footer */
 .foot{background:var(--ink);border-top:1px solid var(--hair);padding-block:72px 32px}
 .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
 .nav-name.f{display:block;margin-bottom:18px}

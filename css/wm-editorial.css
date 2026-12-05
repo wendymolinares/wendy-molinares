@@ -1,8 +1,7 @@
 /* =====================================================================
    wm-editorial.css · Secciones editoriales compartidas (requiere wm-base.css)
    Hero con aura WebGL, renglones cinéticos, autora con credenciales,
-   compromisos numerados, FAQ y CTA. Las usan las páginas de producto y las
-   guías; están pensadas para la home y el blog. Comportamiento: /js/wm-motion.js.
+   compromisos numerados, FAQ y CTA. Comportamiento: /js/wm-motion.js.
    ===================================================================== */
 
 /* HERO */
