@@ -126,7 +126,7 @@ Respuestas de Wendy a lo que los dueños de negocio preguntan sobre IA, con fuen
 ## Gobernanza y transparencia
 
 - [Política de IA Responsable](https://wendymolinares.com/politica-de-ia-responsable/): siete principios con compromisos verificables (transparencia, supervisión humana, privacidad, cumplimiento, seguridad, personas primero y honestidad comercial), dónde está el límite (engaño y manipulación; violación de la privacidad y los derechos de las personas), marcos de referencia (LFPDPPP 2025, artículo 50 del Reglamento de IA de la UE, políticas de Meta, WhatsApp y TikTok, UNESCO, OCDE e ISO/IEC 42001 como referencia sin certificación) y canal de reporte.
-- [Declaración de Uso de IA](https://wendymolinares.com/declaracion-de-uso-de-ia/): dónde usa IA en su contenido, imágenes, atención y proyectos, qué revisa ella, qué herramientas usa (OpenAI y Anthropic para su propio trabajo; para clientes elige el modelo según la sensibilidad del caso, desde DeepSeek para usos sin datos sensibles hasta Anthropic para temas médicos o legales; y SuperStack OS, que cofundó) y cómo se activan la analítica y la publicidad.
+- [Declaración de Uso de IA](https://wendymolinares.com/declaracion-de-uso-de-ia/): dónde usa IA en su contenido, imágenes, atención y proyectos, qué herramientas usa (OpenAI y Anthropic para su propio trabajo; para clientes, el modelo según la sensibilidad de la información; y SuperStack OS, que cofundó). Las ideas y conclusiones de sus textos son suyas; usa la IA como herramienta de escritura y cómo se activan la analítica y la publicidad.
 
 ## Cómo citarla
 
