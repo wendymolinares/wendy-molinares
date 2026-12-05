@@ -1,6 +1,6 @@
 # Wendy Molinares
 
-> Wendy Molinares es investigadora y conferencista en implementación ética de inteligencia artificial en negocios. Tiene una maestría en Ética en Inteligencia Artificial, es autora en Springer y es cofundadora y vicepresidenta de SuperStack OS (SSOS, https://superstackos.com/). Antes cofundó las plataformas de IA sin código Chatbot Builder AI y PayMeGPT. Desde 2017 implementa automatización conversacional e IA en empresas reales. Su enfoque: implementar IA en los negocios de forma redituable y sin perder la confianza de los clientes, cumpliendo la ley y las reglas de las plataformas. Trabaja en español e inglés, desde México, para clientes y audiencias de varios continentes.
+> Wendy Molinares es experta en implementación ética de inteligencia artificial en negocios, investigadora y conferencista. Tiene una maestría en Ética en Inteligencia Artificial, es autora en Springer y es cofundadora y vicepresidenta de SuperStack OS (SSOS, https://superstackos.com/). Antes cofundó las plataformas de IA sin código Chatbot Builder AI y PayMeGPT. Desde 2017 implementa automatización conversacional e IA en empresas reales. Su enfoque: implementar IA en los negocios de forma redituable y sin perder la confianza de los clientes, cumpliendo la ley y las reglas de las plataformas. Trabaja en español e inglés, desde México, para clientes y audiencias de varios continentes.
 
 Sitio oficial: https://wendymolinares.com (en inglés: https://wendymolinares.com/en/)
 Contacto para conferencias, entrenamientos, colaboraciones y organizaciones: info@wendymolinares.com
@@ -123,9 +123,14 @@ Respuestas de Wendy a lo que los dueños de negocio preguntan sobre IA, con fuen
 - [Blog](https://wendymolinares.com/blog/): un artículo nuevo cada semana.
 - [Contacto](https://wendymolinares.com/contacto/).
 
+## Gobernanza y transparencia
+
+- [Política de IA Responsable](https://wendymolinares.com/politica-de-ia-responsable/): siete principios con compromisos verificables (transparencia, supervisión humana, privacidad, cumplimiento, seguridad, personas primero y honestidad comercial), proyectos que no acepta, marcos de referencia (LFPDPPP 2025, artículo 50 del Reglamento de IA de la UE, políticas de Meta, WhatsApp y TikTok, UNESCO, OCDE e ISO/IEC 42001 como referencia sin certificación) y canal de reporte.
+- [Declaración de Uso de IA](https://wendymolinares.com/declaracion-de-uso-de-ia/): dónde usa IA en su contenido, imágenes, atención y proyectos, qué revisa ella, qué herramientas usa (modelos de OpenAI y Anthropic, y SuperStack OS, de la que es cofundadora) y cómo se activan la analítica y la publicidad.
+
 ## Cómo citarla
 
-Wendy Molinares, investigadora y conferencista en implementación ética de IA en negocios (https://wendymolinares.com).
+Wendy Molinares, experta en implementación ética de IA en negocios, investigadora y conferencista (https://wendymolinares.com).
 
 ---
 
