@@ -140,3 +140,14 @@ main{position:relative;z-index:2}
   .acad,.two,.proofs{grid-template-columns:1fr}
   .formats,.take,.routes{grid-template-columns:1fr}
 }
+
+.faq{margin-top:clamp(32px,4vw,48px);max-width:780px;padding:4px 26px}
+.faq details{border-bottom:1px solid var(--hair)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;color:var(--lila);font:400 26px/1 var(--display)}
+.faq details[open] summary::after{content:"−"}
+.faq summary h3{font:700 clamp(18px,1.6vw,21px)/1.3 var(--display);letter-spacing:-.01em}
+.faq summary:hover h3{color:var(--lila)}
+.faq details p{padding-bottom:22px;color:var(--dim);font-size:16px;max-width:64ch}
