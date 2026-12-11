@@ -101,6 +101,7 @@ Los honorarios se cotizan según formato, duración y modalidad.
 
 Respuestas de Wendy a lo que los dueños de negocio preguntan sobre IA, con fuentes y su lectura como implementadora (no como abogada). Índice: https://wendymolinares.com/blog/
 
+- [¿Es legal que tu chatbot no deje hablar con un humano?](https://wendymolinares.com/blog/es-legal-que-tu-chatbot-no-deje-hablar-con-un-humano/): California (AB 1609, desde el 1 de enero de 2027) y España (Ley 10/2025) piden que el cliente pueda llegar a una persona; la UE, Nueva York y México tienen propuestas. Qué pide cada ley y cómo cumplir. Versión en inglés: https://wendymolinares.com/en/blog/is-it-legal-for-a-chatbot-to-block-a-human-agent/
 - [¿Es legal usar IA en el WhatsApp de mi negocio?](https://wendymolinares.com/blog/es-legal-usar-ia-en-whatsapp-business/): sí, si el agente atiende tu negocio, tienes permiso y das salida a una persona. Qué prohibió Meta en 2026 y qué pide la ley en México.
 - [¿Es legal que tu chatbot no diga que es una IA?](https://wendymolinares.com/blog/es-legal-que-tu-chatbot-no-diga-que-es-ia/): en Europa y California ya es obligatorio avisar; en México no hay regla expresa, pero fingir ser persona para vender es riesgoso. Versión en inglés: https://wendymolinares.com/en/blog/is-it-legal-for-a-chatbot-to-hide-that-its-ai/
 - [¿Es legal tener el checador de empleados en WhatsApp?](https://wendymolinares.com/blog/es-legal-checador-de-empleados-en-whatsapp/): la ley pide un registro electrónico; WhatsApp puede ayudar, con alternativas de bajo costo.
