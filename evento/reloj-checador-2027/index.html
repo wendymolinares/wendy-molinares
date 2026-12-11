@@ -121,45 +121,12 @@
   <p class="label">Inscripción</p>
   <h2 id="h-form">Regístrate <b>aquí</b></h2>
   <p>Después de registrarte te llega un correo de confirmación con el enlace de Zoom.</p>
-  <form id="f-reg" class="ev-form" novalidate>
-   <label>Nombre <input type="text" name="nombre" required autocomplete="name"></label>
-   <label>Correo <input type="email" name="correo" required autocomplete="email"></label>
-   <label>Negocio o puesto <input type="text" name="negocio" autocomplete="organization"></label>
-   <label class="hp" aria-hidden="true">No llenar <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-   <label class="chk"><input type="checkbox" name="privacidad" required> <span>Acepto el <a href="/legal/privacidad/">aviso de privacidad</a> para recibir la confirmación y el enlace del evento.</span></label>
-   <button type="submit" class="btn">Quiero registrarme <span aria-hidden="true">→</span></button>
-   <p id="f-msg" role="status" aria-live="polite"></p>
-  </form>
+  <div class="ev-form"><script src="https://app.playwithmybot.com/forms-embed.js" data-form="icioyjv2" data-accent="#82527A" async></script>
+   <noscript><iframe src="https://app.playwithmybot.com/forms/icioyjv2?flat=1" title="Registro para el evento" style="width:100%;min-height:600px;border:0" loading="lazy"></iframe></noscript></div>
  </div>
 </section>
 </article>
 </main>
-
-<script>
-const ENDPOINT = "PEGA_AQUI_LA_URL_DE_APPS_SCRIPT";
-document.getElementById("f-reg").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const f = e.target, msg = document.getElementById("f-msg");
-  const d = Object.fromEntries(new FormData(f));
-  if (d.website) return;
-  if (!d.nombre || !d.correo || !d.privacidad) {
-    msg.textContent = "Completa nombre, correo y acepta el aviso de privacidad.";
-    return;
-  }
-  if (ENDPOINT.startsWith("PEGA")) {
-    msg.textContent = "El registro se activa en breve. Intenta de nuevo más tarde.";
-    return;
-  }
-  msg.textContent = "Enviando…";
-  try {
-    await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ nombre: d.nombre, correo: d.correo, negocio: d.negocio || "" }) });
-    f.reset();
-    msg.textContent = "Listo. Revisa tu correo: te llegó la confirmación con el enlace de Zoom.";
-  } catch (err) {
-    msg.textContent = "No pudimos registrarte. Intenta de nuevo.";
-  }
-});
-</script>
 
 <footer class="foot">
  <div class="wrap">
