@@ -82,6 +82,16 @@
 .ev-form .chk input{margin-top:4px;min-width:18px;min-height:18px}
 .ev-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #f-msg{font-size:16px;min-height:1.5em}
+.reg-card{align-self:start}
+.reg-card .label{color:var(--uva);margin-bottom:12px}
+.reg-card .sub{color:#5C5160}
+.reg-card .form-embed{margin-top:18px}
+.hook{color:var(--ivory)}
+.closer .wrap{display:grid;gap:20px;justify-items:start}
+.closer .lead{max-width:54ch}
+.btn-reg{display:inline-block;background:var(--lila);color:#1B171A;font:600 17px/1 var(--display);padding:16px 30px;border-radius:999px;text-decoration:none;transition:filter .2s}
+.btn-reg:hover{filter:brightness(1.06)}
+.legalnote{margin-top:10px;font-size:14px;line-height:1.6;color:var(--dim);max-width:62ch}
 </style>
 </head>
 <body>
@@ -106,22 +116,66 @@
 <header class="agenda-hero">
  <div class="wrap">
   <nav class="crumbs" aria-label="Migas de pan"><ol><li><a href="/">Inicio</a></li><li aria-current="page">Reloj checador 2027</li></ol></nav>
-  <p class="label">Evento en línea · por Zoom</p>
-  <h1>Tu reloj checador <b>listo para 2027</b></h1>
-  <p class="answer">Cómo cumplir el registro electrónico de jornada que entra en vigor el 1 de enero de 2027, sin complicarte de más.</p>
-  <ul class="ev-data">
-   <li><b>Lunes 14 de diciembre de 2026</b></li>
-   <li>5:00 p. m. Tijuana · 7:00 p. m. Ciudad de México</li>
-  </ul>
+  <div class="ag-grid">
+   <div class="ag-intro">
+    <p class="label">Evento gratis · en vivo por Zoom</p>
+    <h1>Tu reloj checador, <b>listo para 2027</b></h1>
+    <p class="answer hook">El 1 de enero, registrar la entrada y la salida de tu equipo deja de ser opcional. Ya sé: una cosa más en la lista. Respira — en una hora te enseño cómo cumplir con lo que ya tienes, sin comprar un aparato caro y sin vigilar de más a tu gente.</p>
+    <ul class="ev-data">
+     <li><b>Lunes 14 de diciembre de 2026</b></li>
+     <li>5:00 p. m. Tijuana · 7:00 p. m. Ciudad de México</li>
+     <li>Gratis · en vivo por Zoom</li>
+    </ul>
+   </div>
+   <aside class="card-cal reg-card" aria-labelledby="h-form">
+    <p class="label">Aparta tu lugar</p>
+    <h2 id="h-form">Regístrate <b>aquí</b></h2>
+    <p class="sub">Déjame tu nombre y tu correo. Te llega el enlace de Zoom al instante, y es gratis.</p>
+    <div class="form-embed"><script src="https://paymegpt.com/forms-embed.js" data-form="icioyjv2" data-accent="#82527A" async></script></div>
+   </aside>
+  </div>
  </div>
 </header>
 
-<section class="band" aria-labelledby="h-form">
+<section class="band" aria-labelledby="h-ll">
  <div class="wrap">
-  <p class="label">Inscripción</p>
-  <h2 id="h-form">Regístrate <b>aquí</b></h2>
-  <p>Después de registrarte te llega un correo de confirmación con el enlace de Zoom.</p>
-  <div class="form-embed" style="margin-top:24px;max-width:560px"><script src="https://paymegpt.com/forms-embed.js" data-form="icioyjv2" data-accent="#82527A" async></script></div>
+  <p class="label">Por qué vale tu lunes</p>
+  <h2 id="h-ll">Sales con un plan, <b>no con más dudas</b></h2>
+  <ul class="tri">
+   <li><b>Qué pide la ley, claro</b><span>En cristiano, sin leer el diario oficial: qué tienes que registrar y desde cuándo.</span></li>
+   <li><b>Cumple sin gastar de más</b><span>Con el celular de tu gente y un punto fijo. Haz más con lo que ya tienes; olvídate del reloj de huella de miles de pesos.</span></li>
+   <li><b>Registro, no vigilancia</b><span>Cumples la ley y tu equipo sigue sintiéndose tratado como adulto. La tecnología acompaña, no espía.</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band ag-who" aria-labelledby="h-who">
+ <div class="wrap">
+  <div class="ag-who-grid">
+   <div>
+    <p class="label">Quién te acompaña</p>
+    <h2 id="h-who">Soy <b>Wendy Molinares</b></h2>
+   </div>
+   <div>
+    <p>Implemento inteligencia artificial en negocios desde 2017 y, lo admito, me emociono explicándola sin complicaciones. Tengo una maestría en Ética en Inteligencia Artificial, mi investigación está publicada por Springer y soy cofundadora de SuperStack OS. Lo mío es que la tecnología te sirva a ti, y no al revés.</p>
+    <ul class="creds">
+     <li><b>Desde 2017</b>Implementando IA y automatización en negocios.</li>
+     <li><b>Maestría</b>En Ética en Inteligencia Artificial.</li>
+     <li><b>Springer</b>Mi investigación, publicada y arbitrada.</li>
+     <li><b>SuperStack OS</b>Cofundadora y vicepresidenta.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band closer" aria-labelledby="h-cl">
+ <div class="wrap">
+  <p class="label">Te espero</p>
+  <h2 id="h-cl">Una hora el lunes, <b>y llegas listo a enero</b></h2>
+  <p class="lead">Es en vivo y es gratis. Trae tus dudas y te las contesto ahí mismo.</p>
+  <a class="btn-reg" href="#h-form">Apartar mi lugar →</a>
+  <p class="legalnote">Lo que veremos es mi lectura práctica desde la experiencia implementando IA, no asesoría legal. Para tu caso puntual, confírmalo con tu abogado laboral.</p>
  </div>
 </section>
 </article>
