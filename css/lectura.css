@@ -147,3 +147,56 @@
   .art .body{font-size:17px}
   .tbl table{min-width:560px}
 }
+
+/* =====================================================================
+   Diseño unificado (main.lectura.uni): portada y resumen como una pieza,
+   chips como menú del artículo y cuerpo en una sola columna.
+   ===================================================================== */
+.uni .art-head{padding:128px 0 132px;border-bottom:0;background:radial-gradient(55% 45% at 85% 8%,rgba(201,153,46,.22),transparent 70%),linear-gradient(168deg,#3A2536 -10%,var(--ink) 55%)}
+.uni .art-head .wrap{max-width:calc(760px + 2*var(--gut))}
+.uni .art-head h1{font-weight:400}
+.uni .art-head .trazo{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11 C 50 4, 120 3, 197 8' fill='none' stroke='%23C9992E' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100%/100% .2em;padding-bottom:.1em}
+.uni .answer{border-left:2px solid var(--lila);padding-left:22px;max-width:none}
+.uni .art{display:flow-root;padding:0 0 96px}
+.uni .art .col{max-width:calc(760px + 2*var(--gut));margin:0 auto;padding-inline:var(--gut)}
+.uni .art .body{max-width:none}
+
+/* resumen oscuro montado sobre la portada */
+.uni .tldr{position:relative;z-index:2;margin:-84px 0 0;padding:28px 32px 30px;background:var(--ink-2);color:var(--ivory);border:1px solid var(--hair);border-radius:18px;box-shadow:0 24px 50px -30px rgba(27,23,26,.65)}
+.uni .tldr>p:first-child{color:var(--lila);margin-bottom:18px}
+.uni .rules{gap:0;counter-reset:r}
+.uni .rules li{display:flex;flex-direction:column;gap:6px;padding:0 20px;border-left:1px solid var(--hair);counter-increment:r}
+.uni .rules li:first-child{padding-left:0;border-left:0}
+.uni .rules li::before{content:counter(r,decimal-leading-zero);font:600 11px/1 var(--body);letter-spacing:.24em;color:var(--lila)}
+.uni .rules b{margin:0;font:800 clamp(20px,2.2vw,24px)/1.15 var(--display);letter-spacing:-.03em;color:var(--ivory)}
+.uni .rules span{font-size:14.5px;color:var(--dim)}
+
+/* chips: menú del artículo, en una fila que se queda arriba al bajar */
+.uni .toc{position:sticky;top:71px;z-index:20;margin:28px calc(-1*var(--gut)) 48px;padding:10px var(--gut);background:rgba(246,239,227,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0;border-bottom:1px solid var(--line);border-radius:0}
+.uni .toc h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.uni .toc ol{margin:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 32px),transparent)}
+.uni .toc li:first-child{padding-left:2px}
+.uni .toc ol::-webkit-scrollbar{display:none}
+.uni .toc li,.uni .rules li{margin:0}
+.uni .toc li{flex:none}
+.uni .toc li:last-child{padding-right:32px}
+.uni .toc a{display:inline-flex;align-items:center;min-height:36px;margin:0;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55);color:var(--txt);font-size:14px;font-weight:500;white-space:nowrap}
+.uni .toc a:hover{border-color:var(--uva);color:var(--uva)}
+.uni .toc a[aria-current=true]{background:var(--uva);border-color:var(--uva);color:var(--ivory);font-weight:600}
+
+/* títulos de marca: normal + negrita, nunca 300 */
+.uni .art h2{font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em}
+.uni .art h2 b{font-weight:800}
+.uni .art .micro{color:var(--uva)}
+.uni .author h2{font-weight:800;font-size:clamp(26px,3vw,34px)}
+.uni .qa summary h3{font-weight:600}
+.uni .close h2{font-weight:400}
+.uni .sec,.uni .art h2[id]{scroll-margin-top:150px}
+
+@media (max-width:700px){
+  .uni .art-head{padding:112px 0 112px}
+  .uni .tldr{margin-top:-72px;padding:24px 22px}
+  .uni .rules{gap:16px}
+  .uni .rules li{padding:16px 0 0;border-left:0;border-top:1px solid var(--hair)}
+  .uni .rules li:first-child{padding-top:0;border-top:0}
+}
