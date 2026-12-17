@@ -193,8 +193,14 @@
 .uni .close h2{font-weight:400}
 .uni .sec,.uni .art h2[id]{scroll-margin-top:150px}
 
+/* número en círculo dentro de listas y avisos de actualización */
+.uni .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--uva);color:var(--ivory);font:700 16px/1 var(--display);margin-right:10px;vertical-align:middle}
+.uni .aviso{margin:0 0 48px;padding:22px 24px;border-radius:14px;background:#EADDD9;color:var(--txt);border-left:3px solid var(--uva);font-size:16px;line-height:1.65}
+.uni .aviso p{margin:0 0 12px}.uni .aviso p:last-child{margin:0}
+
 @media (max-width:700px){
   .uni .art-head{padding:112px 0 112px}
+  .uni .nw{white-space:normal}
   .uni .tldr{margin-top:-72px;padding:24px 22px}
   .uni .rules{gap:16px}
   .uni .rules li{padding:16px 0 0;border-left:0;border-top:1px solid var(--hair)}
