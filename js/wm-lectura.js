@@ -16,7 +16,7 @@
   if (links.length) {
     const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
     const io = new IntersectionObserver(es => {
-      for (const e of es) if (e.isIntersecting) { const a = sec.get(e.target); if (a) { links.forEach(l => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true') } }
+      for (const e of es) if (e.isIntersecting) { const a = sec.get(e.target); if (a) { links.forEach(l => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); const ol = a.closest('.uni .toc ol'); if (ol) ol.scrollTo({ left: a.offsetLeft - ol.offsetLeft - (ol.clientWidth - a.offsetWidth) / 2, behavior: calm() ? 'auto' : 'smooth' }) } }
     }, { rootMargin: '-20% 0px -70% 0px' });
     const sec = new Map();
     map.forEach((a, id) => { const h = document.getElementById(id); if (!h) return; const el = h.closest('section') || h; sec.set(el, a); io.observe(el) });
