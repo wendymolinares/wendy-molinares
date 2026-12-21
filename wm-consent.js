@@ -21,7 +21,7 @@
      quede en marcadores, capturas, enlaces compartidos ni en Google Analytics.
    ===================================================================== */
 window.WM_TRACKING = window.WM_TRACKING || {
-  ga4:         "G-XXXXXXXXXX",      // Google Analytics 4         → Analítica
+  ga4:         "G-LTY2P5Y5C3",      // Google Analytics 4         → Analítica
   googleAds:   "AW-XXXXXXXXXX",     // Google Ads                 → Publicidad
   metaPixel:   "XXXXXXXXXXXXXXX",   // Píxel de Meta (15-16 dígitos) → Publicidad
   openaiPixel: "XXXXXXXXXXXX"       // Píxel de OpenAI (Pixel ID de ChatGPT Ads) → Publicidad
