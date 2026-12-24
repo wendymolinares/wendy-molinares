@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Wendy Molinares">
+<title>Por qué falla tu agente de IA: ¿patito de hule o iceberg? | Wendy Molinares</title>
+<meta name="description" content="Si tu agente de IA no hace lo que le pediste, usa el patito de hule. Si funciona como debe, pero no logra el objetivo, usa el iceberg. Te digo cómo.">
+<link rel="canonical" href="https://wendymolinares.com/blog/por-que-falla-tu-agente-de-ia/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wendy Molinares">
+<meta property="og:title" content="Por qué falla tu agente de IA: ¿patito de hule o iceberg?">
+<meta property="og:description" content="Dos técnicas para revisar tu agente de IA, cuándo usar cada una y tres textos para que la IA te ayude.">
+<meta property="og:url" content="https://wendymolinares.com/blog/por-que-falla-tu-agente-de-ia/">
+<meta property="og:locale" content="es_MX">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:section" content="IA en tu negocio">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1B171A">
+<link rel="stylesheet" href="https://wendymolinares.com/fonts/fonts.css">
+<link rel="stylesheet" href="/css/wm-base.css?v=3">
+<link rel="stylesheet" href="/css/lectura.css?v=6">
+<script>(()=>{const r=document.documentElement;r.classList.replace('no-js','js');try{for(const k of['dys','calm']){const v=localStorage.getItem('wm-'+k);if(v==='1'||(v===null&&k==='calm'&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add(k)}}catch(e){}})()</script>
+<script src="https://wendymolinares.com/wm-consent.js" defer></script>
+<script src="/js/wm-base.js?v=1" defer></script>
+<script src="/js/wm-lectura.js?v=3" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://wendymolinares.com/blog/por-que-falla-tu-agente-de-ia/#article", "headline": "¿Patito de hule o iceberg? Cómo saber por qué falla tu agente de IA", "description": "Si tu agente de IA no hace lo que le pediste, usa el patito de hule. Si funciona como debe, pero no logra el objetivo, usa el iceberg. Te digo cómo.", "inLanguage": "es", "url": "https://wendymolinares.com/blog/por-que-falla-tu-agente-de-ia/", "mainEntityOfPage": "https://wendymolinares.com/blog/por-que-falla-tu-agente-de-ia/", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@id": "https://wendymolinares.com/#wendy"}, "publisher": {"@id": "https://wendymolinares.com/#wendy"}, "isPartOf": {"@id": "https://wendymolinares.com/#website"}, "image": "https://wendymolinares.com/img/wendy-molinares.webp", "about": ["Agentes de IA", "Patito de hule (rubber duck debugging)", "Modelo del iceberg", "Pensamiento sistémico", "Implementación ética de IA"]}, {"@type": "Person", "@id": "https://wendymolinares.com/#wendy", "name": "Wendy Molinares", "url": "https://wendymolinares.com/", "image": "https://wendymolinares.com/img/wendy-molinares-avatar.webp", "jobTitle": "Investigadora y conferencista en implementación ética de IA en negocios", "worksFor": {"@type": "Organization", "name": "SuperStack OS", "url": "https://superstackos.com/"}, "sameAs": ["https://www.linkedin.com/in/wendymolinares", "https://orcid.org/0009-0009-5931-8228"]}, {"@type": "FAQPage", "@id": "https://wendymolinares.com/blog/por-que-falla-tu-agente-de-ia/#faq", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Qué es la técnica del patito de hule?", "acceptedAnswer": {"@type": "Answer", "text": "Es explicarle a un patito de hule, en voz alta y paso por paso, cómo funciona tu código o tu agente, y demostrarle cada cosa que dices. El patito no contesta, pero al explicarlo tú encuentras la falla."}}, {"@type": "Question", "name": "¿Qué es el modelo del iceberg?", "acceptedAnswer": {"@type": "Answer", "text": "Es una herramienta del pensamiento sistémico para mirar un problema en cuatro niveles: evento, patrón, estructura y modelo mental. En un agente de IA sirve cuando todo funciona como debe, pero no se logra el objetivo."}}, {"@type": "Question", "name": "¿Por qué mi agente de IA funciona bien, pero no vende o no agenda?", "acceptedAnswer": {"@type": "Answer", "text": "Porque seguir instrucciones y lograr un objetivo son dos cosas distintas. Quizá pide demasiado, pregunta en mal orden o no da nada útil antes de pedir datos. Eso se revisa en el diseño, con el iceberg."}}, {"@type": "Question", "name": "¿Necesito saber programar para usar estas técnicas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Para el patito abres el flujo de tu agente y lo sigues paso a paso, en voz alta. Para el iceberg necesitas un objetivo claro, conversaciones reales y a alguien que conozca bien a tus clientes."}}, {"@type": "Question", "name": "¿Puede una IA analizar mi agente por mí?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Si tu agente está en SSOS, conectas su MCP con tu asistente de IA y le pides que lea las instrucciones y los chats. Pídele que solo lea y decide tú qué cambiar."}}]}, {"@type": "BreadcrumbList", "@id": "https://wendymolinares.com/blog/por-que-falla-tu-agente-de-ia/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://wendymolinares.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wendymolinares.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Patito de hule o iceberg", "item": "https://wendymolinares.com/blog/por-que-falla-tu-agente-de-ia/"}]}]}</script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="nav-name" href="https://wendymolinares.com/">Wendy Molinares</a>
+  <div class="nav-r">
+   <button type="button" class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5m0 0l-3.5 6M12 15l3.5 6"/></svg><span>Accesibilidad</span></button>
+   <a href="/en/blog/" hreflang="en" lang="en">EN</a>
+   <a class="ct" href="/contacto/">Contacto</a>
+   <a class="btn" href="/agenda/">Agenda una llamada</a>
+  </div>
+ </div>
+</header>
+<div id="a11y" role="dialog" aria-labelledby="a11y-t" hidden>
+ <h2 id="a11y-t">Lee a tu manera</h2>
+ <div class="opt"><span id="l-dys">Fuente para dislexia<small>OpenDyslexic, con más espacio entre líneas</small></span><button type="button" class="sw" role="switch" id="sw-dys" aria-checked="false" aria-labelledby="l-dys"></button></div>
+ <div class="opt"><span id="l-calm">Detener animaciones<small>Todo el contenido quieto, para leer sin distracciones</small></span><button type="button" class="sw" role="switch" id="sw-calm" aria-checked="false" aria-labelledby="l-calm"></button></div>
+</div>
+
+<main id="main" class="lectura uni">
+<article>
+<header class="art-head">
+ <div class="wrap">
+  <nav class="crumbs" aria-label="Ruta de navegación"><ol>
+      <li><a href="https://wendymolinares.com/">Inicio</a></li>
+      <li><a href="https://wendymolinares.com/blog/">Blog</a></li>
+      <li aria-current="page"><span>Patito de hule o iceberg</span></li>
+    </ol></nav>
+  <p class="eyebrow">IA en tu negocio · Diseño de agentes</p>
+  <h1>¿Patito de hule o iceberg? <b>Cómo saber por qué <span class="trazo">falla</span> tu agente de IA</b></h1>
+  <p class="answer"><b>Si tu agente no hace lo que le pediste, saca el patito de hule. Si funciona como debe, pero aun así no logra el objetivo, te toca el iceberg.</b> Son dos técnicas sencillas, no necesitas saber programar y te ahorran andar moviéndole al prompt a ciegas.</p>
+  <div class="byline">
+      <img class="by-photo" src="/img/wendy-molinares-avatar.webp" width="40" height="40" alt="" decoding="async">
+      <span>Por <b>Wendy Molinares</b></span>
+      <span>Publicada: <time datetime="2026-12-27">27 de diciembre de 2026</time></span>
+      <span>Lectura: 10 min</span>
+    </div>
+ </div>
+</header>
+<div class="art">
+ <div class="col">
+<section class="tldr" aria-labelledby="resumen">
+  <p>Si solo lees esto</p>
+  <h2 id="resumen" class="sr">Resumen</h2>
+  <ul class="rules">
+    <li><b>Patito</b><span>La falla es técnica. Revisa el flujo paso a paso y con pruebas.</span></li>
+    <li><b>Iceberg</b><span>Funciona, pero no logra el objetivo. Revisa para quién lo hiciste.</span></li>
+    <li><b>En orden</b><span>Primero el patito, que es rápido. Si todo está bien, el iceberg.</span></li>
+  </ul>
+</section>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">En este artículo</h2><ol>
+  <li><a href="#patito">1. El patito</a></li>
+  <li><a href="#iceberg">2. El iceberg</a></li>
+  <li><a href="#cuando">3. Cuándo usar cuál</a></li>
+  <li><a href="#ejemplo">4. Un ejemplo con los dos</a></li>
+  <li><a href="#textos">Que la IA te ayude</a></li>
+  <li><a href="#lista">Antes de cambiar algo</a></li>
+  <li><a href="#preguntas">Preguntas frecuentes</a></li>
+</ol></nav>
+  <div class="body">
+<section class="sec prose" aria-label="Introducción">
+  <p>Tu agente ya está contestando mensajes. Qué emoción. Y de pronto te das cuenta de que algo anda raro.</p>
+  <p>¿Qué hacemos casi todos? Abrir el prompt y moverle. Una palabrita aquí, una regla en MAYÚSCULAS allá. Quince cambios después, ya se compuso una cosa, se descompuso otra y nadie sabe por qué.</p>
+  <p>Antes de moverle, hay que saber qué tipo de problema tienes. Y para eso me encantan estas dos técnicas: una viene de los programadores y la otra, del pensamiento sistémico. <b>Un patito de hule y un iceberg.</b> Así de simple.</p>
+</section>
+<section class="sec prose" aria-labelledby="patito">
+  <p class="micro" aria-hidden="true">01 · Cuando lo técnico es el problema</p>
+  <h2 id="patito">El patito de hule: <b>explícaselo todo</b></h2>
+  <p>Se llama <i>rubber duck debugging</i> y se hizo famosa con el libro <i>The Pragmatic Programmer</i>. Cuando tu código no funciona, agarras un patito de hule y se lo explicas línea por línea. En voz alta. Al patito.</p>
+  <p>El patito no sabe nada, y esa es la gracia: como no sabe, tienes que explicarle todo. A media explicación te cae el veinte: el error estaba en lo que diste por hecho.</p>
+  <h3>Conviértete en abogado</h3>
+  <p>Aquí está mi truco: <b>explícaselo como si fueras abogado y tuvieras que demostrarle al patito que estás seguro de lo que dices.</b> Así de metódico y así de detallista. Una revisión superficial no sirve de nada.</p>
+  <p>No se vale decir «aquí le pone la etiqueta y ya». Hay que abrir los nodos y seguir el flujo paso a paso, con pruebas:</p>
+  <ol>
+    <li><b>Escoge un chat que salió mal.</b> Uno solo. Ese es tu caso.</li>
+    <li><b>Abre el flujo y empieza por el principio.</b> Nodo por nodo, sin brincarte los que «seguro están bien».</li>
+    <li><b>Di qué hace cada paso y enseña la prueba:</b> la instrucción, la condición, la etiqueta, la regla.</li>
+    <li><b>Si no puedes demostrarlo, detente.</b> Un «se supone que…» no se admite como evidencia.</li>
+  </ol>
+  <p>Suena más o menos así: «Mire usted, Don Señor Pato: esto lleva acá, porque aquí puede ver cómo le puse la etiqueta. Y acá está la regla que se activa con esa etiqueta, que como puede ver está… está…».</p>
+  <p><b>Apagada.</b> La regla estaba apagada. #truestory</p>
+</section>
+<section class="sec prose" aria-labelledby="iceberg">
+  <p class="micro" aria-hidden="true">02 · Cuando el problema es el ego</p>
+  <h2 id="iceberg">El iceberg: <b>¿para quién lo construiste?</b></h2>
+  <p>Ahora imagínate esto. Ya revisaste todo con el patito. Las reglas están prendidas, las etiquetas caen donde deben, el agente contesta bonito y sigue todas tus instrucciones. Te quedó precioso.</p>
+  <p>Y nadie agenda.</p>
+  <p>Duele. Porque le metiste horas, porque sabes que está bien hecho y porque lo primero que uno quiere decir es: «es que la gente no lee», «es que no le entienden», «es que esos ni iban a comprar».</p>
+  <p>Ese es el ego metiéndonos el pie. <b>El agente funciona como debe, pero aun así no logra el objetivo</b>, y mientras estemos ocupados defendiendo lo que construimos, no vamos a ver por qué.</p>
+  <p>Para eso es el iceberg. Lo que ves es la punta. Hay que bajar, nivel por nivel, y cada nivel pide un poquito más de humildad:</p>
+  <figure style="margin:28px auto;max-width:460px">
+  <svg viewBox="0 0 360 400" width="100%" role="img" aria-labelledby="fig-t" style="display:block;height:auto">
+    <title id="fig-t">Un patito de hule flota junto a un iceberg. Sobre el agua se ve el evento. Debajo están el patrón, la estructura y el modelo mental.</title>
+    <rect y="112" width="360" height="288" rx="16" fill="#82527A" opacity=".16"/>
+    <path d="M132 112 L160 48 L190 26 L222 60 L246 112 Z" fill="#fff9ef" stroke="#1B171A" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M92 112 H288 L312 196 H62 Z" fill="#C3A2BC"/>
+    <path d="M62 200 H312 L292 284 H88 Z" fill="#82527A"/>
+    <path d="M89 288 H291 L236 366 L186 384 L142 364 Z" fill="#1B171A"/>
+    <path d="M0 112 Q15 106 30 112 T60 112 T90 112 T120 112 T150 112 T180 112 T210 112 T240 112 T270 112 T300 112 T330 112 T360 112" fill="none" stroke="#1B171A" stroke-width="2"/>
+    <g stroke="#1B171A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M24 92 Q28 112 52 112 Q82 112 82 88 Q70 95 62 90 Q40 82 24 92 Z" fill="#C9992E"/>
+      <circle cx="42" cy="74" r="15" fill="#C9992E"/>
+      <path d="M28 74 L14 78 L28 82 Z" fill="#fff9ef"/>
+      <circle cx="37" cy="70" r="1.6" fill="#1B171A"/>
+      <path d="M48 96 Q58 104 68 96" fill="none"/>
+    </g>
+    <g font-family="var(--display)" text-anchor="middle" font-weight="700" font-size="18">
+      <text x="190" y="90" font-size="16" fill="#1B171A">Evento</text>
+      <text x="188" y="150" fill="#1B171A">Patrón</text>
+      <text x="188" y="238" fill="#F6EFE3">Estructura</text>
+      <text x="188" y="322" fill="#F6EFE3">Modelo mental</text>
+    </g>
+    <g font-family="var(--body)" text-anchor="middle" font-size="13.5">
+      <text x="188" y="172" fill="#1B171A">¿Qué se repite?</text>
+      <text x="188" y="260" fill="#F6EFE3">¿Qué lo provoca?</text>
+      <text x="188" y="343" fill="#F6EFE3">¿Qué creemos?</text>
+    </g>
+  </svg>
+  </figure>
+  <ul>
+    <li><b>Evento: ¿qué pasó?</b> Alguien dejó de contestar.</li>
+    <li><b>Patrón: ¿qué se repite?</b> Muchos se van en la misma pregunta.</li>
+    <li><b>Estructura: ¿qué lo provoca?</b> El orden de las preguntas, lo que es obligatorio, lo que nunca explicaste.</li>
+    <li><b>Modelo mental: ¿qué creemos?</b> «Primero que me den sus datos y ya luego los ayudo».</li>
+  </ul>
+  <p>Hasta la estructura, todavía estamos hablando del agente. En el último nivel ya estamos hablando de nosotros. ¿Esa pregunta va primero porque le ayuda a la persona o porque a mí me acomoda para llenar mi CRM? ¿Ese mensaje tan largo es para que me entiendan o para que se note todo lo que sé?</p>
+  <p>Al usuario no le importa qué tan elegante quedó tu flujo. Le importa si le resolviste, si le diste confianza y si sintió que avanzaba.</p>
+  <p>Y aquí viene la parte bonita: soltar una idea tuya porque a la persona no le sirve no es perder. <b>Es donde demuestras que construiste para el usuario y no para ti.</b></p>
+  <p class="closing-line">El patito revisa si lo construiste bien. <b>El iceberg revisa para quién lo construiste.</b></p>
+</section>
+<section class="sec prose" aria-labelledby="cuando">
+  <p class="micro" aria-hidden="true">03 · La decisión</p>
+  <h2 id="cuando">Entonces, <b>¿cuándo cuál?</b></h2>
+  <p>Mi regla es sencilla. Pregúntate: <b>¿mi agente hizo lo que le pedí?</b> Si la respuesta es no, el problema es técnico: patito. Si es sí, pero no estás logrando el objetivo, respira hondo, deja el ego en la puerta y saca el iceberg.</p>
+  <div class="tbl" role="region" aria-labelledby="cuando" tabindex="0"><table>
+    <thead><tr><th scope="col">Lo que ves</th><th scope="col">Saca el…</th><th scope="col">Por qué</th></tr></thead>
+    <tbody>
+      <tr><td>Pregunta algo que ya le contestaron.</td><td><span class="mid">Patito</span></td><td>No está haciendo lo que le pediste.</td></tr>
+      <tr><td>Da un precio que no es.</td><td><span class="mid">Patito</span></td><td>Hay que ver de dónde lo está sacando.</td></tr>
+      <tr><td>Iba bien hasta que le moviste algo.</td><td><span class="mid">Patito</span></td><td>Ya sabes por dónde empezar a buscar.</td></tr>
+      <tr><td>Contesta perfecto y nadie agenda.</td><td><span class="ok">Iceberg</span></td><td>Funciona, pero no logra el objetivo.</td></tr>
+      <tr><td>La gente se va siempre en el mismo punto.</td><td><span class="ok">Iceberg</span></td><td>Ahí hay un patrón.</td></tr>
+      <tr><td>Resuelve dudas, pero no llegan ventas.</td><td><span class="ok">Iceberg</span></td><td>Informar y vender no son lo mismo.</td></tr>
+    </tbody>
+  </table></div>
+  <p>¿No sabes cuál? Empieza por el patito, que es más rápido. Si le demostraste todo, nodo por nodo, y el agente hizo justo eso, ya sabes: al agua.</p>
+</section>
+<section class="sec prose" aria-labelledby="ejemplo">
+  <p class="micro" aria-hidden="true">04 · En la práctica</p>
+  <h2 id="ejemplo">Un mismo problema, <b>las dos técnicas</b></h2>
+  <p>Imagina un agente que hace cinco preguntas antes de agendar una cita. La mayoría se va en la tercera.</p>
+  <h3>Primero, el patito</h3>
+  <p>Abres el flujo y le presentas el caso. La pregunta sale cuando debe, la respuesta se guarda, la etiqueta se pone y la regla está prendida (ya aprendimos). Hizo todo lo que le pediste. <b>Caso cerrado: no es técnico.</b> Deja de moverle.</p>
+  <h3>Ahora sí, el iceberg</h3>
+  <p>La tercera pregunta es el presupuesto. Hasta ese momento la persona ya dio dos respuestas y no ha recibido nada. ¿Por qué está ahí? Porque el negocio quiere filtrar antes de ayudar. Ahí está tu modelo mental.</p>
+  <p>Y ya sabes qué probar. Cambia esa pregunta de lugar y fíjate qué pasa:</p>
+  <ul>
+    <li><b>Si se siguen yendo en el presupuesto,</b> es probable que la pregunta incomode o que nadie entienda para qué la haces.</li>
+    <li><b>Si se siguen yendo en la tercera, sea cual sea,</b> quizá estás pidiendo mucho y dando poco.</li>
+  </ul>
+  <h3>Lo que estoy viendo en mis pruebas</h3>
+  <p>Ahorita estoy probando un agente que todavía no sale al público, y el orden de las preguntas sí mueve la confianza. Entonces me puse a separar: qué es <i>must have</i> y qué es <i>nice to have</i>. Lo que nada más estaría bien saber lo puede preguntar después una persona del equipo. Para eso está.</p>
+  <p>Las preguntas tienen que hacerle sentido a la persona, no solamente al sistema. Tiene que sentir que avanza. Y si un dato no es indispensable, ¿para qué lo pides y, peor tantito, para qué lo guardas?</p>
+</section>
+<section class="sec prose" aria-labelledby="textos">
+  <p class="micro" aria-hidden="true">05 · Para copiar</p>
+  <h2 id="textos">Pon a la IA <b>a revisarlo contigo</b></h2>
+  <p>Aquí viene lo divertido. Si tu agente está en <a href="https://superstackos.com/" target="_blank" rel="noopener">SuperStack OS (SSOS)</a>, no tienes que copiar y pegar chats. Conectas el MCP de SSOS con tu asistente de IA, como Claude o ChatGPT, y él solito lee las instrucciones de tu agente, sus flujos y sus conversaciones. El MCP es el puente que los deja platicar.</p>
+  <p>Solo necesitas usar un prompt como estos:</p>
+  <div class="copies">
+  <div class="copy"><div class="copy-h"><small>Modo patito: no hace lo que le pedí</small></div><p class="bubble">Usa el MCP de SSOS para revisar mi agente [nombre del agente]. Solo lee, no cambies nada. Lo que está haciendo mal es: [descríbelo]. Lee sus instrucciones, los flujos y automatizaciones relacionados y sus conversaciones de los últimos [7] días. Aplica la técnica del patito de hule como si fueras abogado: sigue el recorrido paso a paso, nodo por nodo, y demuéstrame cada cosa que afirmes. Revisa que cada regla esté activa, que cada etiqueta se ponga y que cada condición lleve a donde debe. No supongas nada: si no puedes comprobar un paso, dímelo. Muéstrame la evidencia sin nombres, teléfonos ni otros datos personales y pregúntame antes de proponer un cambio.</p><div class="copy-act"><button type="button" aria-label="Copiar: Modo patito: no hace lo que le pedí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button></div></div>
+  <div class="copy"><div class="copy-h"><small>Modo iceberg: funciona, pero no logra el objetivo</small></div><p class="bubble">Usa el MCP de SSOS para revisar mi agente [nombre del agente]. Solo lee, no cambies nada. Su objetivo es [agendar citas, vender, resolver dudas] y no lo está logrando, aunque funciona como debe. Lee sus instrucciones y sus conversaciones de los últimos [30] días y aplica el modelo del iceberg. Evento: qué pasó. Patrón: qué se repite, en cuántos chats y en qué punto. Estructura: qué parte del diseño lo provoca. Modelo mental: qué estoy creyendo sobre el cliente y qué partes diseñé pensando en mí o en el sistema, no en la persona. Sé honesto, no me des por mi lado. Separa lo que viste en los chats de lo que estás suponiendo y dime cuántos revisaste. No incluyas datos personales. Al final, propón un solo cambio para probar y cómo sabremos si funcionó.</p><div class="copy-act"><button type="button" aria-label="Copiar: Modo iceberg: funciona, pero no logra el objetivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button></div></div>
+  <div class="copy"><div class="copy-h"><small>No sé cuál me toca</small></div><p class="bubble">Usa el MCP de SSOS para revisar mi agente [nombre del agente]. Solo lee, no cambies nada. Su objetivo es [objetivo]. Lee sus instrucciones, sus flujos y sus conversaciones de los últimos [15] días y dime primero si está haciendo lo que le pedí. Si no, aplica la técnica del patito de hule para seguir el flujo nodo por nodo y encontrar la falla técnica. Si sí, pero no logra el objetivo, aplica el modelo del iceberg: evento, patrón, estructura y modelo mental. Explícame por qué elegiste esa técnica y muéstrame ejemplos sin datos personales.</p><div class="copy-act"><button type="button" aria-label="Copiar: No sé cuál me toca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button></div></div>
+  </div>
+  <p><b>Dos cosas antes de darle enter.</b> Al conectar el MCP, tu asistente va a leer chats de personas reales, así que revisa que tu aviso de privacidad lo contemple. Y lo que te diga la IA son pistas: quien conoce a tus clientes eres tú.</p>
+  <h3>¿Tu agente vive en otra plataforma?</h3>
+  <p>(Quizá debas considerar probar SSOS, <i>cof, cof</i>). Puedes intentarlo con capturas de pantalla, tapando los datos personales, o seguir los nodos y los flujos mientras hablas en voz alta con tu patito de hule. Sí, en voz ALTA funciona mejor, aunque el resto de la oficina piense que ya perdiste la razón.</p>
+  <!-- bloque:transparencia -->
+<aside class="soon" aria-label="Nota de transparencia">
+  <p><b>Nota de transparencia.</b> Te cuento algo para que lo tengas en cuenta: soy cofundadora de <a href="https://superstackos.com/" target="_blank" rel="noopener">SuperStack OS (SSOS)</a>. Es donde aplico lo que escribo aquí, y si buscas plataforma, es la que te recomendaría.</p>
+  <a class="soon-link" href="https://superstackos.com/" target="_blank" rel="noopener">Conoce SuperStack OS <span aria-hidden="true">→</span></a>
+</aside>
+<!-- /bloque:transparencia -->
+</section>
+<section class="sec prose" aria-labelledby="lista">
+  <p class="micro" aria-hidden="true">06 · Revisión</p>
+  <h2 id="lista">Antes de moverle <b>al prompt</b></h2>
+  <p>Si alguna respuesta es «no», todavía no le muevas.</p>
+  <ol class="checks">
+    <li><label><input type="checkbox"><span>¿Seguí un chat completo, nodo por nodo?</span></label></li>
+    <li><label><input type="checkbox"><span>¿Revisé que las reglas estén prendidas?</span></label></li>
+    <li><label><input type="checkbox"><span>¿Tengo claro cuál es el objetivo del agente?</span></label></li>
+    <li><label><input type="checkbox"><span>¿Guardé la versión de ahorita, por si me arrepiento?</span></label></li>
+    <li><label><input type="checkbox"><span>¿Voy a cambiar una sola cosa?</span></label></li>
+    <li><label><input type="checkbox"><span>¿Ya sé cómo voy a saber si funcionó?</span></label></li>
+  </ol>
+  <p class="check-out" data-tpl="{n} de {t} revisadas" aria-live="polite"></p>
+</section>
+<section class="sec prose" aria-labelledby="preguntas">
+  <p class="micro" aria-hidden="true">07 · Dudas</p>
+  <h2 id="preguntas">Preguntas <b>frecuentes</b></h2>
+  <div class="qa">
+    <details><summary><h3>¿Qué es la técnica del patito de hule?</h3><span class="arr" aria-hidden="true">→</span></summary><p class="a">Es explicarle a un patito de hule, en voz alta y paso por paso, cómo funciona tu código o tu agente, y demostrarle cada cosa que dices. El patito no contesta, pero al explicarlo tú encuentras la falla.</p></details>
+    <details><summary><h3>¿Qué es el modelo del iceberg?</h3><span class="arr" aria-hidden="true">→</span></summary><p class="a">Es una herramienta del pensamiento sistémico para mirar un problema en cuatro niveles: evento, patrón, estructura y modelo mental. En un agente de IA sirve cuando todo funciona como debe, pero no se logra el objetivo.</p></details>
+    <details><summary><h3>¿Por qué mi agente de IA funciona bien, pero no vende o no agenda?</h3><span class="arr" aria-hidden="true">→</span></summary><p class="a">Porque seguir instrucciones y lograr un objetivo son dos cosas distintas. Quizá pide demasiado, pregunta en mal orden o no da nada útil antes de pedir datos. Eso se revisa en el diseño, con el iceberg.</p></details>
+    <details><summary><h3>¿Necesito saber programar para usar estas técnicas?</h3><span class="arr" aria-hidden="true">→</span></summary><p class="a">No. Para el patito abres el flujo de tu agente y lo sigues paso a paso, en voz alta. Para el iceberg necesitas un objetivo claro, conversaciones reales y a alguien que conozca bien a tus clientes.</p></details>
+    <details><summary><h3>¿Puede una IA analizar mi agente por mí?</h3><span class="arr" aria-hidden="true">→</span></summary><p class="a">Sí. Si tu agente está en SSOS, conectas su MCP con tu asistente de IA y le pides que lea las instrucciones y los chats. Pídele que solo lea y decide tú qué cambiar.</p></details>
+  </div>
+</section>
+
+<section class="sec prose" aria-labelledby="autora">
+  <div class="author"><!-- bloque:quien-escribe -->
+<div>
+      <img class="author-photo" src="/img/wendy-molinares-avatar.webp" width="96" height="96" alt="Foto de Wendy Molinares" loading="lazy" decoding="async">
+      <p class="micro">Quién escribe</p>
+      <h2 id="autora">Wendy Molinares</h2>
+      <p class="bio">Investigadora y conferencista en implementación ética de IA en negocios. Cofundadora y VP de <a class="inl" href="https://superstackos.com/" target="_blank" rel="noopener">SuperStack OS (SSOS)</a>, la plataforma con la que construyo agentes de IA para empresas.</p>
+    </div>
+    <ul class="creds">
+      <li><b>Desde 2017</b>Automatizaciones e IA para negocios</li>
+      <li><b>Maestría</b>en Ética en Inteligencia Artificial</li>
+      <li><b>Springer</b>publica su investigación</li>
+      <li><b>SuperStack OS</b>Cofundadora y vicepresidenta</li>
+    </ul>
+<!-- /bloque:quien-escribe -->
+    <div class="links">
+      <a href="https://wendymolinares.com/blog/ley-ia-mexico-ajustes-agente-de-ventas/">Ley de IA en México: 7 ajustes para tu agente de ventas <span aria-hidden="true">→</span></a>
+      <a href="https://wendymolinares.com/blog/es-legal-que-tu-chatbot-no-deje-hablar-con-un-humano/">¿Es legal que tu chatbot no deje hablar con un humano? <span aria-hidden="true">→</span></a>
+      <a href="https://wendymolinares.com/ia-etica-en-negocios/">Guía de implementación ética de IA <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="sources">
+    <h3>Fuentes</h3>
+    <ol>
+      <li><a href="https://blogs.mtu.edu/computing/2024/08/21/talk-to-the-duck-the-rubber-duck-debugging-method/" target="_blank" rel="noopener">Michigan Technological University: Talk to the Duck, the Rubber Duck Debugging Method (en inglés)</a></li>
+      <li><a href="https://sfu.ca/complex-systems-frameworks/frameworks/unpacking-complexity/iceberg-model.html" target="_blank" rel="noopener">Simon Fraser University: Iceberg Model (en inglés)</a></li>
+    </ol>
+    <p class="legal">Última revisión: 27 de diciembre de 2026.</p>
+  </div>
+</section>
+
+  </div>
+ </div>
+</div>
+</article>
+<!-- bloque:cta-articulo -->
+<section class="close" aria-labelledby="cierre"><div class="wrap">
+  <p class="eyebrow">Implementación · Formación · Gobernanza</p>
+  <h2 id="cierre">¿Tienes una agencia o un negocio donde quieres <b>implementar IA</b>?</h2>
+  <p>Hablemos. En una llamada revisamos tu caso y te digo qué conviene: implementar, capacitar a tu equipo o empezar por una estrategia de uso ético.</p>
+  <div class="ways">
+    <a class="btn" href="/agenda/">Agenda una llamada <span aria-hidden="true">→</span></a>
+    <a class="btn ghost" href="/ia-para-agencias/">IA de marca blanca para agencias <span aria-hidden="true">→</span></a>
+  </div>
+</div></section>
+<!-- /bloque:cta-articulo -->
+</main>
+<!-- bloque:pie-v2 -->
+<footer class="foot">
+ <div class="wrap">
+  <div class="fgrid">
+   <div class="firma reveal">
+    <a class="nav-name f" href="https://wendymolinares.com/">Wendy Molinares</a>
+    <p class="campo"><b><span class="trazo">IA Ética<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 50 3, 120 8, 198 4"/></svg></span></b> para Negocios</p>
+    <p class="disc">Implementación<span class="bar" aria-hidden="true"></span>Formación<span class="bar" aria-hidden="true"></span>Gobernanza</p>
+   </div>
+   <nav class="fcol" aria-labelledby="f1"><h2 id="f1">Explora</h2><ul><li><a href="/">Inicio</a></li><li><a href="/consultoria-ia-para-negocios/">Consultoría de IA</a></li><li><a href="/ia-para-agencias/">IA para agencias</a></li><li><a href="/ia-etica-en-negocios/">IA ética en negocios</a></li><li><a href="/conferencias/">Conferencias</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contacto/">Contacto</a></li></ul></nav>
+   <nav class="fcol" aria-labelledby="f2"><h2 id="f2">Sígueme</h2><ul><li><a href="https://www.linkedin.com/in/wendymolinares" rel="noopener">LinkedIn</a></li><li><a href="https://instagram.com/molinares.wendy" rel="noopener">Instagram</a></li><li><a href="https://orcid.org/0009-0009-5931-8228" rel="noopener">ORCID</a></li></ul></nav>
+   <nav class="fcol" aria-labelledby="f3"><h2 id="f3">Gobernanza y Transparencia</h2><ul><li><a href="/politica-de-ia-responsable/">Política de IA Responsable</a></li><li><a href="/declaracion-de-uso-de-ia/">Declaración de Uso de IA</a></li><li><a href="/legal/privacidad/">Aviso de privacidad</a></li><li><a href="/legal/cookies/">Cookies</a></li><li><a href="/legal/terminos/">Términos</a></li><li><a href="#" data-wm-consent-open>Preferencias de cookies</a></li></ul></nav>
+  </div>
+  <div class="fbot"><p>Wendy Molinares, con domicilio en Baja California, México, es responsable de tus datos. Si me escribes, uso tu nombre, tu correo y lo que me cuentes solo para responderte y atender lo que me pidas. Para analítica y publicidad te pido permiso aparte. Puedes pedirme que deje de usar tus datos escribiendo a este mismo correo. <a href="/legal/privacidad/">Aviso de privacidad completo</a>.</p><p>© 2026 Wendy&nbsp;Molinares · <span class="nw">Hecha con SuperStack&nbsp;OS</span></p></div>
+ </div>
+</footer>
+<!-- /bloque:pie-v2 -->
+</body>
+</html>
